@@ -1,0 +1,4528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio profesional de Cristian Ronaldo Aguilar Quispe, enfocado en producción industrial, calidad, mejora continua, Power BI e IA aplicada." />
+  <title>Cristian Ronaldo Aguilar Quispe | Portafolio Profesional</title>
+  <link rel="icon" type="image/png" href="logo_craq_fiel_recortado.png" />
+  <style>
+    :root {
+      --bg: #05080d;
+      --bg-soft: #09121a;
+      --surface: rgba(13, 23, 34, 0.84);
+      --surface-strong: rgba(10, 18, 28, 0.94);
+      --surface-light: rgba(18, 30, 42, 0.72);
+      --panel: #0f1924;
+      --panel-2: #152432;
+      --panel-3: #1b2d3d;
+      --ink: #f5f9ff;
+      --ink-soft: #d0d9e5;
+      --muted: #95a8bb;
+      --line: rgba(170, 203, 230, 0.14);
+      --line-strong: rgba(121, 232, 180, 0.24);
+      --green: #39d98a;
+      --green-2: #1fbf76;
+      --cyan: #5cc8ff;
+      --blue: #3f7ee8;
+      --yellow: #f7c948;
+      --red: #ff7369;
+      --metal: #7f93a7;
+      --shadow-xl: 0 36px 120px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.24);
+      --radius: 8px;
+      --section-space: 112px;
+      --container: 1240px;
+      --transition: 260ms ease;
+      --stage-green: #42e39f;
+      --stage-green-glow: #5fffc0;
+      --stage-muted: #6f8397;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100%;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(57, 217, 138, 0.12), transparent 24%),
+        radial-gradient(circle at 85% 12%, rgba(92, 200, 255, 0.10), transparent 20%),
+        linear-gradient(180deg, #04070b 0%, #071019 34%, #04070b 100%);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), transparent 90%);
+    }
+
+    body::after {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(57, 217, 138, 0.16), transparent 35%),
+        radial-gradient(circle at 100% 30%, rgba(92, 200, 255, 0.08), transparent 28%);
+      z-index: -3;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    body.intro-active {
+      overflow: hidden;
+    }
+
+    .topbar,
+    main,
+    footer {
+      transition:
+        opacity 760ms ease,
+        transform 760ms cubic-bezier(.19, 1, .22, 1);
+    }
+
+    body.intro-active .topbar,
+    body.intro-active main,
+    body.intro-active footer {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    body.intro-active.intro-fade .topbar,
+    body.intro-active.intro-fade main,
+    body.intro-active.intro-fade footer {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.12s;
+    }
+
+    main {
+      position: relative;
+      z-index: 0;
+      isolation: isolate;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    [id] {
+      scroll-margin-top: 96px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -88px;
+      z-index: 100;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--yellow);
+      color: #15211a;
+      font-weight: 800;
+      transition: top var(--transition);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Intro inicial con fade */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #02060b;
+      overflow: hidden;
+      transition:
+        opacity 900ms ease,
+        visibility 900ms ease;
+    }
+
+    .intro-screen::before,
+    .intro-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .intro-screen::before {
+      background:
+        linear-gradient(180deg, rgba(2, 6, 11, 0.24), rgba(2, 6, 11, 0.74)),
+        url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80") center/cover;
+      transform: scale(1.04);
+      filter: saturate(1.12) contrast(1.08);
+    }
+
+    .intro-screen::after {
+      background:
+        radial-gradient(circle at 50% 58%, rgba(255, 138, 64, 0.38), transparent 12%),
+        radial-gradient(circle at 50% 58%, rgba(92, 200, 255, 0.18), transparent 28%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: auto, auto, 78px 78px, 78px 78px;
+      opacity: 0.82;
+      mix-blend-mode: screen;
+    }
+
+    body.intro-fade .intro-screen {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 520px);
+      aspect-ratio: 10 / 14;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(172, 197, 220, 0.18);
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, rgba(8, 14, 22, 0.76), rgba(5, 10, 16, 0.32)),
+        linear-gradient(135deg, rgba(92, 200, 255, 0.12), transparent 56%);
+      box-shadow: 0 38px 120px rgba(0, 0, 0, 0.48);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .intro-shell::before,
+    .intro-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .intro-shell::before {
+      background:
+        radial-gradient(circle at 50% 58%, rgba(255, 133, 52, 0.56), transparent 10%),
+        radial-gradient(circle at 50% 58%, rgba(255, 133, 52, 0.12), transparent 22%),
+        radial-gradient(circle at 50% 58%, rgba(92, 200, 255, 0.18), transparent 30%);
+      filter: blur(1px);
+    }
+
+    .intro-shell::after {
+      inset: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 1px rgba(57, 217, 138, 0.06);
+    }
+
+    .intro-ring {
+      position: absolute;
+      width: 44%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 146, 74, 0.66);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 22px rgba(255, 146, 74, 0.07),
+        0 0 0 44px rgba(92, 200, 255, 0.04);
+      animation: introPulse 3.2s ease-in-out infinite;
+    }
+
+    .intro-grid {
+      position: absolute;
+      inset: 12% 10%;
+      border: 1px solid rgba(92, 200, 255, 0.12);
+      border-radius: 10px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.84), transparent 100%);
+      opacity: 0.66;
+    }
+
+    .intro-logo-wrap {
+      position: relative;
+      z-index: 1;
+      width: min(260px, 56%);
+      padding: 14px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.34);
+    }
+
+    .intro-logo {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @keyframes introPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.88;
+      }
+      50% {
+        transform: scale(1.04);
+        opacity: 1;
+      }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: rgba(4, 9, 14, 0.74);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(var(--container), calc(100% - 48px));
+      margin: 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 220px;
+      height: 56px;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #ffffff;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .nav-side {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid rgba(57, 217, 138, 0.22);
+      border-radius: 999px;
+      background: rgba(57, 217, 138, 0.08);
+      color: #d8ffee;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-chip::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(57, 217, 138, 0.56);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition:
+        color var(--transition),
+        background var(--transition),
+        transform var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 7px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.active {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+      outline: none;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition:
+        border-color var(--transition),
+        background var(--transition),
+        transform var(--transition);
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle:focus-visible {
+      border-color: rgba(92, 200, 255, 0.28);
+      background: rgba(92, 200, 255, 0.08);
+      outline: none;
+    }
+
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 2px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: var(--ink);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .menu-toggle span {
+      margin-block: 5px;
+    }
+
+    .menu-toggle[aria-expanded="true"]::before {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"]::after {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span {
+      opacity: 0;
+    }
+
+    .stage-transition-layer {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .stage-transition-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .stage-active-path {
+      fill: none;
+      stroke: rgba(95, 255, 192, 0.14);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      filter: drop-shadow(0 0 12px rgba(66, 227, 159, 0.16));
+      transition: opacity 180ms ease;
+    }
+
+    .stage-trail-path {
+      fill: none;
+      stroke: url(#stageTrailGradient);
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      filter: drop-shadow(0 0 10px rgba(66, 227, 159, 0.22));
+      transition: opacity 160ms ease;
+    }
+
+    .stage-traveler {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 46% 46%, rgba(255, 255, 255, 0.98) 0%, rgba(214, 255, 237, 0.96) 20%, rgba(95, 255, 192, 0.8) 44%, rgba(95, 255, 192, 0.2) 68%, rgba(95, 255, 192, 0) 100%);
+      box-shadow:
+        0 0 10px rgba(95, 255, 192, 0.28),
+        0 0 22px rgba(66, 227, 159, 0.12);
+      transform: translate(-50%, -50%) scale(0.72);
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: saturate(1.12);
+    }
+
+    .stage-traveler::before,
+    .stage-traveler::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .stage-traveler::before {
+      inset: -2px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(95, 255, 192, 0.24) 48%, rgba(95, 255, 192, 0) 78%);
+      opacity: 0.92;
+    }
+
+    .stage-traveler::after {
+      inset: -11px;
+      background: radial-gradient(circle, rgba(95, 255, 192, 0.16) 0%, rgba(95, 255, 192, 0.08) 28%, rgba(95, 255, 192, 0) 72%);
+      opacity: 0.5;
+    }
+
+    .stage-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .stage-particle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--size, 4px);
+      height: var(--size, 4px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 255, 252, 0.94) 0%, rgba(95, 255, 192, 0.88) 52%, rgba(66, 227, 159, 0.12) 76%, rgba(66, 227, 159, 0) 100%);
+      box-shadow: 0 0 10px rgba(95, 255, 192, 0.2);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.34);
+      will-change: transform, opacity;
+      animation: stageParticleBurst 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    .stage-particle.stage-particle-ring {
+      width: 12px;
+      height: 12px;
+      background: transparent;
+      border: 1px solid rgba(95, 255, 192, 0.22);
+      box-shadow: none;
+      animation: stageRingBurst 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-stage-heading,
+    .stage-heading,
+    .services-stage-heading {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .hero-stage-heading {
+      width: min(100%, 560px);
+      margin-bottom: 18px;
+    }
+
+    .hero-stage-heading .hero-badge {
+      margin-bottom: 0;
+    }
+
+    .stage-heading-copy {
+      min-width: 0;
+    }
+
+    .services-stage-heading {
+      margin-bottom: 16px;
+    }
+
+    .services-stage-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .section-stage-marker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: 1px solid rgba(92, 200, 255, 0.2);
+      background: rgba(6, 14, 22, 0.78);
+      color: #e6fbef;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1;
+      text-decoration: none;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 0 0 1px rgba(5, 11, 18, 0.55),
+        0 0 0 6px rgba(66, 227, 159, 0.03);
+      backdrop-filter: blur(12px);
+      opacity: 0.92;
+      transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms ease,
+        box-shadow 260ms ease,
+        background 260ms ease,
+        color 260ms ease;
+      z-index: 4;
+    }
+
+    .section-stage-marker span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-stage-marker::before,
+    .section-stage-marker::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 260ms ease, border-color 260ms ease;
+    }
+
+    .section-stage-marker::before {
+      inset: -8px;
+      border: 1px solid rgba(66, 227, 159, 0.12);
+      opacity: 0.45;
+    }
+
+    .section-stage-marker::after {
+      inset: 11px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 72%);
+      opacity: 0.52;
+    }
+
+    .section-stage-marker:hover,
+    .section-stage-marker:focus-visible {
+      transform: scale(1.04);
+      border-color: rgba(95, 255, 192, 0.46);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 0 1px rgba(5, 11, 18, 0.55),
+        0 0 0 7px rgba(66, 227, 159, 0.05),
+        0 0 24px rgba(95, 255, 192, 0.12);
+      outline: none;
+    }
+
+    .section-stage-marker.is-active {
+      border-color: rgba(95, 255, 192, 0.7);
+      background: rgba(7, 23, 18, 0.9);
+      color: #f5fff9;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 0 1px rgba(5, 11, 18, 0.55),
+        0 0 0 7px rgba(66, 227, 159, 0.08),
+        0 0 30px rgba(95, 255, 192, 0.18);
+    }
+
+    .section-stage-marker.is-active::before {
+      border-color: rgba(95, 255, 192, 0.26);
+      opacity: 0.84;
+      transform: scale(1.02);
+    }
+
+    .section-stage-marker.is-completed {
+      border-color: rgba(66, 227, 159, 0.46);
+      background: rgba(9, 22, 19, 0.8);
+      color: #dffef0;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 0 0 1px rgba(5, 11, 18, 0.55),
+        0 0 0 5px rgba(66, 227, 159, 0.04);
+    }
+
+    .section-stage-marker.is-completed::before {
+      border-color: rgba(95, 255, 192, 0.16);
+      opacity: 0.58;
+    }
+
+    .section-stage-marker.is-pulsing {
+      animation: stageMarkerPulse 520ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+
+    @keyframes stageMarkerPulse {
+      0% {
+        transform: scale(1);
+      }
+      48% {
+        transform: scale(1.14);
+      }
+      100% {
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes stageParticleBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.32);
+      }
+      22% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate3d(var(--dx), var(--dy), 0) scale(1);
+      }
+    }
+
+    @keyframes stageRingBurst {
+      0% {
+        opacity: 0.34;
+        transform: translate(-50%, -50%) scale(0.35);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.2);
+      }
+    }
+
+    .section-shell {
+      position: relative;
+      padding: var(--section-space) 24px;
+    }
+
+    .section-shell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(92, 200, 255, 0.28), rgba(57, 217, 138, 0.28), transparent);
+      opacity: 0.7;
+    }
+
+    .section-shell.alt {
+      background:
+        linear-gradient(180deg, rgba(9, 17, 26, 0.86), rgba(6, 12, 19, 0.96)),
+        radial-gradient(circle at 90% 0%, rgba(92, 200, 255, 0.08), transparent 26%);
+    }
+
+    .section-shell.alt::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 90px 90px;
+      opacity: 0.22;
+      pointer-events: none;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 100%);
+    }
+
+    .section-inner {
+      position: relative;
+      z-index: 2;
+      width: min(var(--container), 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: #cdf7e0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--green), transparent);
+    }
+
+    .section-title {
+      margin: 0;
+      max-width: 760px;
+      font-size: 48px;
+      line-height: 1.04;
+      font-weight: 900;
+    }
+
+    .section-intro {
+      margin: 0;
+      max-width: 760px;
+      color: var(--ink-soft);
+      font-size: 18px;
+      line-height: 1.72;
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 420px;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      line-height: 1.65;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .tech-panel {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(16, 27, 39, 0.92), rgba(10, 18, 28, 0.94)),
+        linear-gradient(135deg, rgba(57, 217, 138, 0.08), transparent 42%);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .tech-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(92, 200, 255, 0.44), transparent);
+      opacity: 0.8;
+    }
+
+    /* Corrección del hero para que entre en el primer viewport */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: clip;
+      padding: 0 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: #03070b;
+      isolation: isolate;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero::before {
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 120px 120px;
+      opacity: 0.14;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92), transparent 100%);
+    }
+
+    .hero::after {
+      background:
+        radial-gradient(circle at 78% 18%, rgba(92, 200, 255, 0.12), transparent 20%),
+        radial-gradient(circle at 18% 80%, rgba(57, 217, 138, 0.14), transparent 24%);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center, rgba(6, 16, 24, 0.22), rgba(3, 7, 11, 0.72)),
+        url("assets/video/hero-industrial-poster.png") center/cover no-repeat;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      filter: saturate(0.94) contrast(1.04) brightness(0.78);
+      transition: opacity 700ms ease;
+    }
+
+    .hero-media.is-ready .hero-video {
+      opacity: 1;
+    }
+
+    .hero-media.hero-static .hero-video {
+      display: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(3, 7, 11, 0.96) 0%, rgba(3, 7, 11, 0.90) 26%, rgba(3, 7, 11, 0.72) 48%, rgba(4, 9, 14, 0.44) 72%, rgba(4, 9, 14, 0.62) 100%),
+        linear-gradient(180deg, rgba(3, 7, 11, 0.42) 0%, rgba(3, 7, 11, 0.16) 38%, rgba(3, 7, 11, 0.68) 100%);
+    }
+
+    .hero-layout {
+      position: relative;
+      z-index: 2;
+      width: min(var(--container), 100%);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 92px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 720px);
+      padding-top: 8px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      max-width: 100%;
+      padding: 10px 15px;
+      border: 1px solid rgba(92, 200, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(6, 16, 24, 0.54);
+      color: #d8f6ff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-badge::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--green), var(--cyan));
+      box-shadow: 0 0 14px rgba(57, 217, 138, 0.42);
+      flex: 0 0 auto;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(58px, 6.4vw, 86px);
+      line-height: 0.92;
+      font-weight: 950;
+      text-wrap: balance;
+    }
+
+    .hero-tagline {
+      margin: 18px 0 0;
+      max-width: 700px;
+      color: #eef7ff;
+      font-size: clamp(26px, 2.95vw, 36px);
+      line-height: 1.1;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .hero-copy .paragraph {
+      margin: 18px 0 0;
+      max-width: 680px;
+      color: rgba(227, 237, 247, 0.9);
+      font-size: clamp(17px, 1.18vw, 20px);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .hero-actions .btn {
+      min-width: 184px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      z-index: 2;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(229, 241, 251, 0.86);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll:hover,
+    .hero-scroll:focus-visible {
+      color: var(--ink);
+      outline: none;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 52px;
+      background: linear-gradient(180deg, rgba(92, 200, 255, 0.0), rgba(92, 200, 255, 0.92), rgba(57, 217, 138, 0.0));
+      animation: scrollPulse 2.4s ease-in-out infinite;
+    }
+
+    .hero-scroll-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--green), var(--cyan));
+      box-shadow: 0 0 16px rgba(92, 200, 255, 0.34);
+    }
+
+    .hero-sequence {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    body:not(.intro-active) .hero-sequence {
+      animation: heroEntrance 1000ms cubic-bezier(.19, 1, .22, 1) forwards;
+      animation-delay: var(--hero-delay, 0s);
+    }
+
+    @keyframes heroEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scaleY(0.88);
+      }
+      50% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition),
+        color var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .btn-primary {
+      color: #03130d;
+      background: linear-gradient(135deg, var(--green), #70f0b3);
+      box-shadow: 0 16px 36px rgba(57, 217, 138, 0.24);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      box-shadow: 0 20px 44px rgba(57, 217, 138, 0.3);
+    }
+
+    .btn-secondary,
+    .btn-ghost {
+      border-color: rgba(172, 197, 220, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible,
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      border-color: rgba(92, 200, 255, 0.32);
+      background: rgba(92, 200, 255, 0.08);
+    }
+
+    .hero-signals {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .signal-tile {
+      min-height: 122px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+        linear-gradient(135deg, rgba(57, 217, 138, 0.07), transparent 55%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .signal-tile:hover {
+      transform: translateY(-4px);
+      border-color: rgba(92, 200, 255, 0.22);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.22);
+    }
+
+    .signal-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 12px;
+      border-radius: var(--radius);
+      background: rgba(92, 200, 255, 0.08);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .signal-tile h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .signal-tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hero-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 500px;
+      min-width: 0;
+      min-height: clamp(500px, 62svh, 620px);
+      margin-left: auto;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+
+    .hero-orbit,
+    .hero-trace {
+      position: absolute;
+      pointer-events: none;
+      transform: translate3d(0, calc(var(--parallax-offset, 0px) * -1), 0);
+    }
+
+    .hero-orbit {
+      width: 320px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.58;
+      background: radial-gradient(circle, rgba(92, 200, 255, 0.28), transparent 70%);
+    }
+
+    .hero-orbit.one {
+      top: 34px;
+      right: -30px;
+    }
+
+    .hero-orbit.two {
+      left: -30px;
+      bottom: 140px;
+      width: 220px;
+      background: radial-gradient(circle, rgba(57, 217, 138, 0.24), transparent 70%);
+    }
+
+    .hero-trace {
+      inset: auto 8% 20% auto;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(92, 200, 255, 0.24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(92, 200, 255, 0.04), 0 0 0 48px rgba(92, 200, 255, 0.02);
+    }
+
+    .stage-panel {
+      position: relative;
+      width: min(100%, 480px);
+      max-width: 100%;
+      min-height: clamp(500px, 60svh, 610px);
+      padding: 20px 20px 0;
+      border: 1px solid rgba(172, 197, 220, 0.16);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(14, 24, 34, 0.82), rgba(8, 14, 22, 0.34)),
+        linear-gradient(135deg, rgba(57, 217, 138, 0.14), transparent 52%);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .stage-panel::before,
+    .stage-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stage-panel::before {
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.34;
+    }
+
+    .stage-panel::after {
+      background:
+        linear-gradient(180deg, rgba(92, 200, 255, 0.08), transparent 28%),
+        radial-gradient(circle at 50% 0%, rgba(57, 217, 138, 0.14), transparent 42%);
+    }
+
+    .stage-hud {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 1;
+      color: rgba(213, 239, 255, 0.8);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .stage-hud span {
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      background: rgba(6, 11, 17, 0.4);
+    }
+
+    .profile-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: clamp(360px, 48svh, 540px);
+      margin-top: auto;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 34px 42px rgba(0, 0, 0, 0.44));
+    }
+
+    .profile-caption {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px 16px;
+      margin-top: -14px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 900;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.74);
+      flex-wrap: wrap;
+    }
+
+    .profile-caption::before {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(57, 217, 138, 0.8), transparent);
+    }
+
+    .process-bridge {
+      position: relative;
+      margin-top: -18px;
+      padding: 0 24px 28px;
+    }
+
+    .bridge-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bridge-card {
+      position: relative;
+      min-height: 168px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(11, 18, 28, 0.94), rgba(9, 15, 24, 0.84)),
+        linear-gradient(135deg, rgba(92, 200, 255, 0.10), transparent 60%);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .bridge-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 18px 18px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(57, 217, 138, 0.7), transparent);
+    }
+
+    .bridge-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .bridge-step::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+
+    .bridge-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      line-height: 1.72;
+    }
+
+    #sobre-mi {
+      padding-block: clamp(48px, 5vw, 80px);
+    }
+
+    #sobre-mi .section-inner {
+      width: min(1400px, 100%);
+    }
+
+    @media (min-width: 1401px) {
+      #sobre-mi .section-inner {
+        padding-left: max(0px, calc(222px - ((100vw - 1400px) / 2)));
+      }
+    }
+
+    #sobre-mi .section-head {
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #sobre-mi .section-title {
+      max-width: 600px;
+      font-size: clamp(42px, 3.55vw, 52px);
+      text-wrap: balance;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.42fr) minmax(280px, 0.96fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .about-photo-panel {
+      min-width: 0;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      background:
+        linear-gradient(180deg, rgba(13, 24, 36, 0.96), rgba(7, 14, 22, 0.94)),
+        linear-gradient(145deg, rgba(57, 217, 138, 0.16), transparent 54%);
+    }
+
+    .about-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(92, 200, 255, 0.14);
+      background:
+        radial-gradient(circle at 50% 16%, rgba(255, 255, 255, 0.1), transparent 24%),
+        linear-gradient(180deg, rgba(11, 19, 29, 0.88), rgba(6, 11, 18, 0.98));
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.28);
+    }
+
+    .about-photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 10, 16, 0.02) 0%, rgba(5, 10, 16, 0.16) 100%);
+      pointer-events: none;
+    }
+
+    .about-photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .about-copy {
+      min-width: 0;
+      padding: 20px 20px 18px;
+      display: grid;
+      align-content: start;
+    }
+
+    .about-copy p {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--ink-soft);
+      font-size: clamp(15px, 0.98vw, 16px);
+      line-height: 1.62;
+    }
+
+    .about-copy p + p {
+      margin-top: 12px;
+    }
+
+    .about-quote {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--green);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: rgba(57, 217, 138, 0.08);
+      color: #d6ffea;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .about-rail {
+      min-width: 0;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .capability-card {
+      min-height: 0;
+      padding: 14px 15px;
+      display: grid;
+      align-content: start;
+      gap: 5px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition);
+    }
+
+    .capability-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(92, 200, 255, 0.22);
+      background: rgba(92, 200, 255, 0.04);
+    }
+
+    .capability-tag {
+      display: inline-flex;
+      justify-self: start;
+      margin-bottom: 1px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(92, 200, 255, 0.08);
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .capability-card h3 {
+      margin: 0;
+      font-size: clamp(16px, 1.02vw, 17.5px);
+      line-height: 1.18;
+    }
+
+    .capability-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.75px;
+      line-height: 1.48;
+    }
+
+    #sobre-mi .section-head [data-reveal] {
+      transition:
+        opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #sobre-mi .section-head [data-reveal="up"] {
+      transform: translateY(20px);
+    }
+
+    #sobre-mi .about-photo-panel[data-reveal] {
+      transform: translateX(-35px) scale(0.97);
+      transition:
+        opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #sobre-mi .about-copy[data-reveal] {
+      transform: translateY(25px);
+      transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #sobre-mi .about-rail .capability-card[data-reveal] {
+      transform: translateX(35px);
+      transition:
+        opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dashboard-shell {
+      padding: 30px;
+    }
+
+    /* Corrección del dashboard para alinear KPI y jerarquía numírica */
+    .dashboard-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .dashboard-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid rgba(57, 217, 138, 0.18);
+      border-radius: 999px;
+      background: rgba(57, 217, 138, 0.06);
+      color: #dcfff0;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .meta-chip.alt {
+      border-color: rgba(92, 200, 255, 0.18);
+      background: rgba(92, 200, 255, 0.06);
+      color: #d8efff;
+    }
+
+    .dashboard-head h3 {
+      margin: 0;
+      font-size: clamp(28px, 2.5vw, 34px);
+      line-height: 1.08;
+      font-weight: 900;
+    }
+
+    .dashboard-head p {
+      margin: 14px 0 0;
+      max-width: 760px;
+      color: var(--ink-soft);
+      line-height: 1.72;
+    }
+
+    .dashboard-summary {
+      display: grid;
+      width: min(100%, 560px);
+      justify-self: end;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+        linear-gradient(135deg, rgba(92, 200, 255, 0.09), transparent 55%);
+      overflow: hidden;
+      align-items: stretch;
+    }
+
+    .summary-item {
+      min-height: 152px;
+      min-width: 0;
+      padding: 20px 18px 18px;
+      display: grid;
+      align-content: start;
+      justify-items: start;
+      gap: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      container-type: inline-size;
+    }
+
+    .summary-item:first-child {
+      border-left: 0;
+    }
+
+    .summary-value {
+      max-width: 100%;
+      display: block;
+      overflow: hidden;
+      font-size: clamp(28px, 32cqw, 50px);
+      line-height: 0.92;
+      font-weight: 900;
+      color: #effaff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .summary-label {
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.42;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .dashboard-toolbar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .filter-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .filter-group label {
+      color: #d3deea;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .filter-group select {
+      width: 100%;
+      min-height: 54px;
+      padding: 0 16px;
+      border: 1px solid rgba(172, 197, 220, 0.16);
+      border-radius: var(--radius);
+      background: rgba(17, 29, 42, 0.98);
+      color: #f5f9ff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      appearance: none;
+      color-scheme: dark;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .filter-group select:focus {
+      border-color: rgba(92, 200, 255, 0.28);
+      background: rgba(24, 42, 58, 0.98);
+    }
+
+    .filter-group select option,
+    .filter-group select optgroup {
+      background: #12202c;
+      color: #f5f9ff;
+    }
+
+    .filter-group select option:checked {
+      background: #1d3548;
+      color: #ffffff;
+    }
+
+    .dashboard-toolbar .btn {
+      width: 100%;
+    }
+
+    .dashboard-body {
+      display: grid;
+      gap: 20px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .kpi-card,
+    .chart-card,
+    .domain-card,
+    .project-card,
+    .service-card,
+    .contact-card,
+    .contact-form,
+    .services-stat,
+    .services-cta {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+        linear-gradient(135deg, rgba(57, 217, 138, 0.08), transparent 60%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 226px;
+      padding: 22px;
+      container-type: inline-size;
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .kpi-card:hover,
+    .chart-card:hover,
+    .domain-card:hover,
+    .project-card:hover,
+    .service-card:hover,
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(92, 200, 255, 0.24);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: #dae8f6;
+      font-weight: 800;
+    }
+
+    .kpi-top span:first-child {
+      min-width: 0;
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .kpi-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .kpi-value {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      min-width: 0;
+      gap: 10px;
+      min-height: 64px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-number {
+      max-width: 100%;
+      display: block;
+      overflow: hidden;
+      font-size: clamp(28px, 24cqw, 44px);
+      line-height: 0.92;
+      font-weight: 900;
+      color: #f0f7ff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .kpi-unit {
+      color: var(--muted);
+      padding-bottom: 4px;
+      font-size: 17px;
+      line-height: 1.1;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .target-row {
+      display: grid;
+      gap: 10px;
+      margin-top: auto;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .target-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .target-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--bar-color), rgba(255, 255, 255, 0.82));
+      box-shadow: 0 0 24px color-mix(in srgb, var(--bar-color) 55%, transparent);
+      transition: width 900ms cubic-bezier(.19, 1, .22, 1);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .chart-card {
+      padding: 22px;
+      overflow: hidden;
+    }
+
+    .chart-card h4 {
+      margin: 0 0 18px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .line-chart {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      align-items: end;
+      min-height: 286px;
+      padding: 16px 0 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) bottom / 100% 25%,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) left / calc(100% / 6) 100%;
+      background-repeat: no-repeat;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .month-group {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      min-height: 286px;
+    }
+
+    .month-bars {
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 236px;
+    }
+
+    .month-bar {
+      width: 18px;
+      height: 0;
+      border-radius: 999px 999px 4px 4px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--bar-color) 86%, #ffffff 14%), var(--bar-color));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--bar-color) 42%, transparent);
+      transition: height 950ms cubic-bezier(.19, 1, .22, 1);
+    }
+
+    .month-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .donut-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 280px;
+    }
+
+    .donut {
+      --segments: transparent 0% 100%;
+      width: 214px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(var(--segments));
+      opacity: 0;
+      transform: scale(0.84) rotate(-90deg);
+      transition:
+        transform 900ms cubic-bezier(.19, 1, .22, 1),
+        opacity 600ms ease;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .donut.is-ready {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .donut::after {
+      content: attr(data-center);
+      position: absolute;
+      inset: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(11, 18, 28, 0.98), rgba(16, 25, 36, 0.96));
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 14px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .legend i {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--dot);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--dot) 46%, transparent);
+    }
+
+    .dashboard-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .domains-grid,
+    .services-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .domains-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .domain-card {
+      padding: 24px;
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .domain-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 18px;
+      border-radius: var(--radius);
+      background: rgba(57, 217, 138, 0.08);
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .domain-card h3 {
+      margin: 0 0 18px;
+      font-size: 24px;
+    }
+
+    .domain-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .domain-list li {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card,
+    .service-card,
+    .contact-card {
+      padding: 24px;
+      text-decoration: none;
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+    }
+
+    .project-meta,
+    .service-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .pill,
+    .service-tag,
+    .contact-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(92, 200, 255, 0.08);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .project-card h3,
+    .service-card h4,
+    .contact-card h3,
+    .contact-form h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .project-card p,
+    .service-card p,
+    .contact-card p,
+    .services-copy p,
+    .services-cta p {
+      margin: 0;
+      color: var(--ink-soft);
+      line-height: 1.72;
+    }
+
+    .project-card .btn {
+      margin-top: 22px;
+    }
+
+    .services-shell {
+      display: grid;
+      gap: 24px;
+    }
+
+    .services-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .services-copy h2 {
+      margin: 0 0 16px;
+      font-size: 48px;
+      line-height: 1.04;
+      font-weight: 900;
+    }
+
+    .services-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: #d6ffea;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .services-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--green), transparent);
+    }
+
+    .services-stats {
+      display: grid;
+      gap: 16px;
+      align-self: stretch;
+    }
+
+    .services-stat {
+      padding: 20px;
+    }
+
+    .services-stat strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #eff9ff;
+      font-size: 40px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .services-stat span {
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius);
+      background: rgba(57, 217, 138, 0.08);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .service-result {
+      display: inline-flex;
+      margin-top: 18px;
+      color: #d6ffea;
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 800;
+    }
+
+    .services-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .services-cta h4 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.14;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .contact-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-card h3 {
+      font-size: 26px;
+    }
+
+    .contact-form {
+      padding: 26px;
+    }
+
+    .contact-form p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 16px 18px;
+      border: 1px solid rgba(172, 197, 220, 0.16);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .contact-form textarea {
+      min-height: 172px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: rgba(92, 200, 255, 0.28);
+      background: rgba(92, 200, 255, 0.05);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .form-status {
+      min-height: 24px;
+      margin: 16px 0 0;
+      color: #d6ffea;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 28px 24px 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.65;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transition:
+        opacity 700ms ease,
+        transform 850ms cubic-bezier(.19, 1, .22, 1);
+      transition-delay: var(--delay, 0s);
+      will-change: opacity, transform;
+    }
+
+    [data-reveal="up"] {
+      transform: translateY(28px);
+    }
+
+    [data-reveal="left"] {
+      transform: translateX(-36px);
+    }
+
+    [data-reveal="right"] {
+      transform: translateX(36px);
+    }
+
+    [data-reveal="zoom"] {
+      transform: scale(0.94);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (max-width: 1440px) {
+      .dashboard-head {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-summary {
+        width: min(100%, 720px);
+        max-width: none;
+        justify-self: start;
+      }
+    }
+
+    @media (max-height: 860px) and (min-width: 1025px) {
+      .hero {
+        padding-top: 22px;
+        padding-bottom: 32px;
+      }
+
+      .hero-layout {
+        gap: 28px;
+        min-height: calc(100svh - 96px);
+      }
+
+      .hero-copy {
+        padding-top: 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(50px, 4.8vw, 72px);
+      }
+
+      .hero-tagline {
+        margin-top: 16px;
+        font-size: clamp(22px, 2.2vw, 30px);
+      }
+
+      .hero-copy .paragraph {
+        margin-top: 16px;
+        max-width: 620px;
+        font-size: 16px;
+        line-height: 1.56;
+      }
+
+      .hero-layout {
+        padding-top: 108px;
+        padding-bottom: 72px;
+      }
+
+      .hero-actions {
+        margin-top: 24px;
+      }
+
+      .hero-scroll {
+        bottom: 18px;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .section-stage-marker {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+      }
+
+      .hero-stage-heading,
+      .stage-heading,
+      .services-stage-heading {
+        gap: 14px;
+      }
+
+      .stage-active-path {
+        stroke-width: 2;
+      }
+
+      .stage-trail-path {
+        stroke-width: 2.1;
+      }
+
+      .stage-traveler {
+        width: 9px;
+        height: 9px;
+      }
+
+      .hero h1,
+      .section-title,
+      .services-copy h2 {
+        font-size: 68px;
+      }
+
+      .hero-tagline {
+        font-size: 30px;
+      }
+
+      .dashboard-head {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-summary {
+        width: min(100%, 720px);
+        max-width: 720px;
+      }
+
+      .charts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .charts-grid .chart-card:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .nav {
+        width: calc(100% - 36px);
+      }
+
+      .status-chip {
+        display: none;
+      }
+
+      .services-head,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-layout {
+        padding-top: 112px;
+        padding-bottom: 88px;
+      }
+
+      .bridge-track,
+      .domains-grid,
+      .services-grid,
+      .project-grid,
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dashboard-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --section-space: 88px;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 77px;
+        left: 0;
+        right: 0;
+        display: none;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 16px 18px 20px;
+        background: rgba(4, 9, 14, 0.98);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: grid;
+      }
+
+      .nav-links a {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--line);
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .hero h1,
+      .section-title,
+      .services-copy h2 {
+        font-size: 56px;
+      }
+
+      .hero-tagline {
+        font-size: 28px;
+      }
+
+      #sobre-mi .section-title {
+        font-size: clamp(38px, 5.4vw, 46px);
+      }
+
+      .dashboard-shell {
+        padding: 22px;
+      }
+
+      .summary-item {
+        min-height: 142px;
+      }
+
+      .summary-label {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        width: calc(100% - 20px);
+        min-height: 72px;
+      }
+
+      .brand-mark {
+        width: 148px;
+        height: 40px;
+        padding-inline: 10px;
+      }
+
+      .hero {
+        padding-inline: 14px;
+      }
+
+      .hero-layout {
+        min-height: 100svh;
+        padding-top: 102px;
+        padding-bottom: 80px;
+      }
+
+      .hero h1,
+      .section-title,
+      .services-copy h2 {
+        font-size: clamp(38px, 10vw, 44px);
+        line-height: 0.96;
+      }
+
+      .hero-tagline {
+        font-size: clamp(20px, 6vw, 24px);
+        line-height: 1.12;
+      }
+
+      .hero-copy .paragraph,
+      .section-intro,
+      .about-copy p {
+        font-size: 16px;
+        line-height: 1.68;
+      }
+
+      .hero-copy {
+        width: min(100%, 560px);
+      }
+
+      .hero-signals,
+      .bridge-track,
+      .domains-grid,
+      .project-grid,
+      .services-grid,
+      .kpi-strip,
+      .charts-grid,
+      .dashboard-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .section-shell,
+      .process-bridge {
+        padding-inline: 14px;
+      }
+
+      .hero-copy,
+      .bridge-track,
+      .bridge-card,
+      .about-photo-panel,
+      .dashboard-shell,
+      .contact-card,
+      .contact-form {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .hero-badge {
+        white-space: normal;
+        gap: 8px;
+        padding: 11px 13px;
+        font-size: 13px;
+        line-height: 1.32;
+        align-items: flex-start;
+      }
+
+      .hero-badge::before {
+        margin-top: 3px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .hero-overlay {
+        background:
+          linear-gradient(90deg, rgba(3, 7, 11, 0.97) 0%, rgba(3, 7, 11, 0.93) 34%, rgba(3, 7, 11, 0.76) 58%, rgba(4, 9, 14, 0.52) 100%),
+          linear-gradient(180deg, rgba(3, 7, 11, 0.52) 0%, rgba(3, 7, 11, 0.26) 36%, rgba(3, 7, 11, 0.74) 100%);
+      }
+
+      .hero-scroll {
+        bottom: 18px;
+      }
+
+      .dashboard-shell {
+        padding: 18px;
+      }
+
+      #sobre-mi .section-head {
+        margin-bottom: 20px;
+      }
+
+      #sobre-mi .section-title {
+        font-size: clamp(34px, 8.6vw, 40px);
+      }
+
+      .about-photo-panel {
+        padding: 12px;
+      }
+
+      .about-copy,
+      .capability-card {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .about-quote {
+        padding: 14px 16px;
+      }
+
+      .dashboard-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-item {
+        min-height: auto;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .summary-item:first-child {
+        border-top: 0;
+      }
+
+      .summary-value {
+        font-size: 40px;
+      }
+
+      .kpi-number {
+        font-size: 36px;
+      }
+
+      .services-cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero h1,
+      .section-title,
+      .services-copy h2 {
+        font-size: clamp(32px, 9.4vw, 36px);
+        line-height: 0.98;
+      }
+
+      .section-stage-marker {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+
+      .hero-stage-heading,
+      .stage-heading,
+      .services-stage-heading {
+        gap: 10px;
+      }
+
+      .hero-badge,
+      .btn,
+      .filter-group select {
+        width: 100%;
+      }
+
+      .nav {
+        width: calc(100% - 16px);
+        min-height: 68px;
+      }
+
+      .brand-mark {
+        width: 132px;
+        height: 38px;
+        padding-inline: 8px;
+      }
+
+      .menu-toggle {
+        width: 44px;
+        height: 44px;
+      }
+
+      .hero {
+        padding-inline: 10px;
+      }
+
+      .hero-layout {
+        padding-top: 94px;
+        padding-bottom: 74px;
+      }
+
+      .hero-badge {
+        font-size: 12px;
+        padding: 10px 12px;
+      }
+
+      .hero-tagline {
+        font-size: clamp(21px, 7vw, 25px);
+      }
+
+      .hero-copy .paragraph,
+      .section-intro,
+      .about-copy p {
+        font-size: 15px;
+      }
+
+      #sobre-mi .section-title {
+        font-size: clamp(31px, 9vw, 35px);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .bridge-card,
+      .dashboard-shell,
+      .contact-card,
+      .contact-form {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-scroll {
+        gap: 8px;
+        font-size: 10px;
+      }
+
+      .hero-scroll-line {
+        height: 42px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .about-grid {
+        grid-template-columns: minmax(250px, 0.82fr) minmax(0, 1.18fr);
+      }
+
+      .about-rail {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo-panel {
+        width: min(100%, 420px);
+        margin: 0 auto;
+      }
+
+      .about-rail {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) and (min-width: 561px) {
+      .section-stage-marker {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+      }
+
+      .hero-stage-heading,
+      .stage-heading,
+      .services-stage-heading {
+        gap: 12px;
+      }
+
+      .stage-active-path,
+      .stage-trail-path {
+        stroke-width: 2.2;
+      }
+
+      .stage-traveler {
+        width: 8.5px;
+        height: 8.5px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stage-traveler {
+        width: 8px;
+        height: 8px;
+      }
+
+      .stage-trail-path {
+        stroke-width: 1.9;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .stage-transition-layer {
+        display: none !important;
+      }
+
+      .hero-sequence {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+
+      .hero-scroll-line {
+        animation: none !important;
+      }
+
+      .hero-video {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="intro-active">
+  <div class="intro-screen" id="introScreen" aria-hidden="true">
+    <div class="intro-shell">
+      <div class="intro-grid"></div>
+      <div class="intro-ring"></div>
+      <div class="intro-logo-wrap">
+        <img class="intro-logo" src="logo_craq_fiel_recortado.png" alt="CRAQ" />
+      </div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark">
+          <img class="brand-logo-img" src="logo_craq_fiel_recortado.png" alt="CRAQ" />
+        </span>
+      </a>
+
+      <div class="nav-side">
+        <span class="status-chip">Industrial | Datos | IA</span>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
+          <span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#dominio">Áreas</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <div class="stage-transition-layer" id="stageTransitionLayer" aria-hidden="true">
+      <svg class="stage-transition-svg" id="stageTransitionSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="stageTrailGradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5fffc0" stop-opacity="0"></stop>
+            <stop offset="38%" stop-color="#5fffc0" stop-opacity="0.34"></stop>
+            <stop offset="100%" stop-color="#5fffc0" stop-opacity="1"></stop>
+          </linearGradient>
+        </defs>
+        <path class="stage-active-path" id="stageActivePath" d=""></path>
+        <path class="stage-trail-path" id="stageTrailPath" d=""></path>
+      </svg>
+      <span class="stage-traveler" id="stageTraveler"></span>
+      <span class="stage-particles" id="stageParticles"></span>
+    </div>
+    <section class="hero" id="inicio">
+      <div class="hero-media" id="heroMedia" aria-hidden="true">
+        <video
+          class="hero-video"
+          id="heroVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/video/hero-industrial-poster.png"
+        >
+          <source src="assets/video/hero-industrial.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="section-inner hero-layout">
+        <div class="hero-copy" data-reveal="left">
+          <div class="hero-stage-heading hero-sequence" style="--hero-delay: 0.18s;">
+            <a class="section-stage-marker" href="#inicio" data-stage="1" data-stage-target="inicio" aria-label="Ir a Inicio"><span>1</span></a>
+            <span class="hero-badge">Ingeniería industrial | datos | productividad</span>
+          </div>
+          <h1 class="hero-sequence" style="--hero-delay: 0.28s;">Cristian Ronaldo Aguilar Quispe</h1>
+          <p class="hero-tagline hero-sequence" style="--hero-delay: 0.44s;">Ingeniería que transforma procesos y datos en resultados medibles.</p>
+          <p class="paragraph hero-sequence" style="--hero-delay: 0.60s;">
+            Ingeniero industrial especializado en mejora continua, calidad, productividad, análisis de datos y transformación digital.
+          </p>
+
+          <div class="hero-actions" aria-label="Acciones principales">
+            <a class="btn btn-secondary hero-sequence" href="#proyectos" style="--hero-delay: 0.78s;">Ver proyectos</a>
+            <a class="btn btn-secondary hero-sequence" href="#dashboard" style="--hero-delay: 0.90s;">Ver resultados</a>
+            <a class="btn btn-primary hero-sequence" href="#contacto" style="--hero-delay: 1.02s;">Contactarme</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll hero-sequence" href="#sobre-mi" aria-label="Desplazarse hacia la siguiente sección" style="--hero-delay: 1.12s;">
+        <span class="hero-scroll-dot"></span>
+        <span class="hero-scroll-line"></span>
+        <span>Explorar</span>
+      </a>
+    </section>
+
+    <section class="process-bridge" aria-label="Conexión entre planta, datos e inteligencia">
+      <div class="section-inner">
+        <div class="bridge-track">
+          <article class="bridge-card" data-reveal="up">
+            <span class="bridge-step">Planta</span>
+            <p>Producción, calidad y mejora continua con lectura real del proceso y del día a día operativo.</p>
+          </article>
+          <article class="bridge-card" data-reveal="up" style="--delay: 0.08s;">
+            <span class="bridge-step">Datos</span>
+            <p>KPI, Power BI, trazabilidad y control visual para ordenar señales, medir desvíos y priorizar acciones.</p>
+          </article>
+          <article class="bridge-card" data-reveal="up" style="--delay: 0.16s;">
+            <span class="bridge-step">IA aplicada</span>
+            <p>Automatización, análisis y soporte a decisiones para acelerar respuestas sin perder criterio operativo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell" id="sobre-mi">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="stage-heading">
+            <a class="section-stage-marker" href="#sobre-mi" data-stage="2" data-stage-target="sobre-mi" aria-label="Ir a Sobre mí"><span>2</span></a>
+            <div class="stage-heading-copy">
+              <span class="section-kicker" data-reveal="up">Sobre mí</span>
+              <h2 class="section-title" data-reveal="up" style="--delay: 0.04s;">Perfil industrial, analítico y orientado a resultados.</h2>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="about-grid">
+          <figure class="about-photo-panel tech-panel" data-reveal="left">
+            <div class="about-photo-frame">
+              <img class="about-photo" src="assets/images/perfil-profesional.png" alt="Retrato profesional de Cristian Ronaldo Aguilar Quispe" loading="lazy" decoding="async" />
+            </div>
+          </figure>
+
+          <div class="about-copy tech-panel" data-reveal="up" style="--delay: 0.08s;">
+            <p>
+              Soy estudiante de Ingeniería Industrial con experiencia en producción, calidad y mejora continua en empresas manufactureras. He liderado equipos operativos, gestionado indicadores de producción y calidad, y desarrollado propuestas de mejora enfocadas en reducir desperdicios, optimizar tiempos y fortalecer la trazabilidad de procesos.
+            </p>
+            <p>
+              Mi enfoque combina pensamiento industrial, análisis de datos y herramientas digitales para convertir problemas operativos en oportunidades de mejora medibles. No persigo hacer más por hacer más; busco producir mejor, con menos desperdicio y más control.
+            </p>
+            <div class="about-quote">La planta no miente, solo hay que saber leerla.</div>
+          </div>
+
+          <div class="about-rail">
+            <article class="capability-card" data-reveal="right" style="--delay: 0.12s;">
+              <span class="capability-tag">Producción</span>
+              <h3>Reducir desperdicios y optimizar tiempos.</h3>
+              <p>La mejora se traduce en menos fricción operativa, más cumplimiento y decisiones más claras.</p>
+            </article>
+            <article class="capability-card" data-reveal="right" style="--delay: 0.24s;">
+              <span class="capability-tag">Datos</span>
+              <h3>Convertir problemas en oportunidades medibles.</h3>
+              <p>Análisis de datos y herramientas digitales para ordenar señales y priorizar acciones concretas.</p>
+            </article>
+            <article class="capability-card" data-reveal="right" style="--delay: 0.36s;">
+              <span class="capability-tag">Control</span>
+              <h3>Producir mejor, con menos desperdicio y más control.</h3>
+              <p>Un enfoque industrial que conecta criterio operativo, trazabilidad y lectura ejecutiva del proceso.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell alt" id="dashboard">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="stage-heading">
+            <a class="section-stage-marker" href="#dashboard" data-stage="3" data-stage-target="dashboard" aria-label="Ir a Dashboard"><span>3</span></a>
+            <div class="stage-heading-copy">
+              <span class="section-kicker" data-reveal="up">Dashboard industrial</span>
+              <h2 class="section-title" data-reveal="up" style="--delay: 0.04s;">Lectura ejecutiva de producción, calidad, mantenimiento y transformación digital.</h2>
+            </div>
+          </div>
+        </div>
+          <p class="section-note" data-reveal="right">Panel práctico para presentar indicadores de producción, calidad, mantenimiento y transformación digital con lectura ejecutiva.</p>
+        </div>
+
+        <div class="dashboard-shell tech-panel" data-reveal="up">
+          <div class="dashboard-head">
+            <div>
+              <div class="dashboard-meta">
+                <span class="meta-chip" id="companyNameChip">Anypsa</span>
+                <span class="meta-chip alt" id="companyBusinessChip">Producción de pintura en galones</span>
+                <span class="meta-chip alt" id="periodChip">2026 acumulado</span>
+              </div>
+              <h3 id="dashboardTitle">Anypsa | Producción de pintura en galones</h3>
+              <p id="dashboardSummary">Control de mezcla, envasado, cumplimiento del plan y rendimiento de galones terminados por turno.</p>
+            </div>
+
+            <div class="dashboard-summary" aria-live="polite">
+              <div class="summary-item">
+                <span class="summary-value" id="totalImpact">18,420</span>
+                <span class="summary-label" id="totalImpactLabel">galones producidos</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-value" id="savedImpact">94%</span>
+                <span class="summary-label" id="savedImpactLabel">cumplimiento del plan</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-value" id="netImpact">-8%</span>
+                <span class="summary-label" id="netImpactLabel">merma de pintura</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-toolbar">
+            <div class="filter-group">
+              <label for="companyFilter">Empresa</label>
+              <select id="companyFilter">
+                <option value="anypsa">Anypsa | Pintura en galones</option>
+                <option value="custom">Custom | Sellos hidráulicos</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="periodFilter">Periodo</label>
+              <select id="periodFilter">
+                <option value="2026">2026 acumulado</option>
+                <option value="2025">2025 cierre</option>
+                <option value="trimestre">Último trimestre</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="areaFilter">Área</label>
+              <select id="areaFilter">
+                <option value="produccion">Producción</option>
+                <option value="calidad">Calidad</option>
+                <option value="mantenimiento">Mantenimiento</option>
+                <option value="digital">Transformación digital</option>
+              </select>
+            </div>
+            <button class="btn btn-ghost" type="button" id="resetDashboard">Restablecer vista</button>
+          </div>
+
+          <div class="dashboard-body">
+            <div class="kpi-strip" id="kpiStrip" aria-live="polite"></div>
+
+            <div class="charts-grid">
+              <div class="chart-card">
+                <h4>Evolución mensual</h4>
+                <div class="line-chart" id="trendChart" aria-label="Evolución mensual de indicadores"></div>
+                <div class="legend" id="trendLegend"></div>
+              </div>
+
+              <div class="chart-card">
+                <h4>Distribución por categoría</h4>
+                <div class="donut-wrap">
+                  <div class="donut" id="categoryDonut" data-center="100%"></div>
+                </div>
+                <div class="legend" id="categoryLegend"></div>
+              </div>
+
+              <div class="chart-card">
+                <h4>Distribución por prioridad</h4>
+                <div class="donut-wrap">
+                  <div class="donut" id="priorityDonut" data-center="100%"></div>
+                </div>
+                <div class="legend" id="priorityLegend"></div>
+                <p class="dashboard-note" id="dashboardAction">Prioridad: controlar tiempos de mezcla, disponibilidad de envases, cambio de color y balance de la línea de envasado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell" id="dominio">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="stage-heading">
+            <a class="section-stage-marker" href="#dominio" data-stage="4" data-stage-target="dominio" aria-label="Ir a Áreas"><span>4</span></a>
+            <div class="stage-heading-copy">
+              <span class="section-kicker" data-reveal="up">Áreas de dominio</span>
+              <h2 class="section-title" data-reveal="up" style="--delay: 0.04s;">Capacidades clave para entornos industriales modernos.</h2>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="domains-grid">
+          <article class="domain-card" data-reveal="left">
+            <div class="domain-index">01</div>
+            <h3>Gestión de Producción</h3>
+            <ul class="domain-list">
+              <li><span class="check">✓</span><span>Programación de producción y seguimiento del cumplimiento diario.</span></li>
+              <li><span class="check">✓</span><span>Control de procesos, coordinación con almacén y lectura de restricciones.</span></li>
+              <li><span class="check">✓</span><span>MRP, planificación operativa y gestión de prioridades en planta.</span></li>
+            </ul>
+          </article>
+
+          <article class="domain-card" data-reveal="up" style="--delay: 0.08s;">
+            <div class="domain-index">02</div>
+            <h3>Calidad y Mejora</h3>
+            <ul class="domain-list">
+              <li><span class="check">✓</span><span>Gestión de producto no conforme y acciones correctivas.</span></li>
+              <li><span class="check">✓</span><span>Análisis causa raíz con Ishikawa, 5 porqués y estándares de control.</span></li>
+              <li><span class="check">✓</span><span>Lean Manufacturing, 5S, Heijunka y reducción de desperdicios.</span></li>
+            </ul>
+          </article>
+
+          <article class="domain-card" data-reveal="right" style="--delay: 0.16s;">
+            <div class="domain-index">03</div>
+            <h3>Digitalización Industrial</h3>
+            <ul class="domain-list">
+              <li><span class="check">✓</span><span>Dashboards ejecutivos en Power BI y Excel avanzado.</span></li>
+              <li><span class="check">✓</span><span>Automatización de reportes, documentación y seguimiento de KPI.</span></li>
+              <li><span class="check">✓</span><span>IA aplicada para diagnóstico, priorización y soporte a decisiones.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell alt" id="proyectos">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="stage-heading">
+            <a class="section-stage-marker" href="#proyectos" data-stage="5" data-stage-target="proyectos" aria-label="Ir a Proyectos"><span>5</span></a>
+            <div class="stage-heading-copy">
+              <span class="section-kicker" data-reveal="up">Proyectos e impacto</span>
+              <h2 class="section-title" data-reveal="up" style="--delay: 0.04s;">Resultados orientados a eficiencia, calidad y rentabilidad.</h2>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card" data-reveal="left">
+            <div class="project-meta"><span class="pill">Producción</span><span class="pill">Lean</span></div>
+            <h3>Reducción de tiempos muertos</h3>
+            <p>Identificación de paradas recurrentes, ordenamiento de causas y propuesta de controles para línea de envasado. Impacto referencial: reducción de 15% en tiempos muertos.</p>
+            <a class="btn btn-ghost" href="#dashboard" data-area="produccion">Ver KPI de producción</a>
+          </article>
+
+          <article class="project-card" data-reveal="right" style="--delay: 0.08s;">
+            <div class="project-meta"><span class="pill">Mantenimiento</span><span class="pill">Prevención</span></div>
+            <h3>Mantenimiento preventivo</h3>
+            <p>Seguimiento de fallas repetitivas, priorización de actividades preventivas y control de disponibilidad de equipos. Impacto referencial: reducción de 20% en fallas.</p>
+            <a class="btn btn-ghost" href="#dashboard" data-area="mantenimiento">Ver KPI de mantenimiento</a>
+          </article>
+
+          <article class="project-card" data-reveal="left" style="--delay: 0.14s;">
+            <div class="project-meta"><span class="pill">Calidad</span><span class="pill">PNC</span></div>
+            <h3>Control de calidad y producto no conforme</h3>
+            <p>Diseño de formatos y controles para registrar productos no conformes, identificar causas raíz y proponer acciones correctivas en producción.</p>
+            <a class="btn btn-ghost" href="#dashboard" data-area="calidad">Ver KPI de calidad</a>
+          </article>
+
+          <article class="project-card" data-reveal="right" style="--delay: 0.2s;">
+            <div class="project-meta"><span class="pill">Power BI</span><span class="pill">IA</span></div>
+            <h3>Dashboards de producción</h3>
+            <p>Construcción de indicadores visuales para monitorear productividad, calidad, defectos y tiempos operativos con una narrativa ejecutiva clara.</p>
+            <a class="btn btn-ghost" href="#dashboard" data-area="digital">Ver KPI digital</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell" id="servicios">
+      <div class="section-inner services-shell">
+        <div class="services-head">
+          <div class="services-copy">
+            <div class="services-stage-heading">
+            <a class="section-stage-marker" href="#servicios" data-stage="6" data-stage-target="servicios" aria-label="Ir a Servicios"><span>6</span></a>
+            <div class="stage-heading-copy">
+              <span class="services-eyebrow" data-reveal="up">IA aplicada | Automatización | Datos</span>
+              <h2 data-reveal="up" style="--delay: 0.04s;">Portafolio de servicios inteligentes</h2>
+            </div>
+          </div>
+            <p class="section-intro" data-reveal="up" style="--delay: 0.08s;">Soluciones prácticas para automatizar tareas, crear contenido, ordenar datos y acelerar decisiones con enfoque profesional y operativo.</p>
+          </div>
+
+          <div class="services-stats" aria-label="Resumen de servicios">
+            <div class="services-stat" data-reveal="right">
+              <strong>09</strong>
+              <span>servicios listos para aplicar</span>
+            </div>
+            <div class="services-stat" data-reveal="right" style="--delay: 0.08s;">
+              <strong>IA</strong>
+              <span>automatización y análisis</span>
+            </div>
+            <div class="services-stat" data-reveal="right" style="--delay: 0.16s;">
+              <strong>KPI</strong>
+              <span>decisiones con datos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-reveal="up">
+            <div class="service-head"><span class="service-number">01</span><span class="service-tag">LinkedIn</span></div>
+            <h4>Automatización LinkedIn</h4>
+            <p>Gestión de outreach y publicación automática de contenido con mensajes, seguimiento y enfoque profesional.</p>
+            <span class="service-result">Resultado: más alcance y menos trabajo manual.</span>
+          </article>
+
+          <article class="service-card" data-reveal="up" style="--delay: 0.05s;">
+            <div class="service-head"><span class="service-number">02</span><span class="service-tag">Web</span></div>
+            <h4>Crear páginas web</h4>
+            <p>Diseño y generación rápida de sitios web a partir de tus indicaciones, con estructura clara y enfoque comercial.</p>
+            <span class="service-result">Resultado: presencia digital lista para presentar.</span>
+          </article>
+
+          <article class="service-card" data-reveal="up" style="--delay: 0.10s;">
+            <div class="service-head"><span class="service-number">03</span><span class="service-tag">Finanzas</span></div>
+            <h4>Contabilidad personal automatizada</h4>
+            <p>Escaneo, orden y categorización de gastos para mantener tus finanzas personales al día con menos fricción.</p>
+            <span class="service-result">Resultado: gastos claros y control mensual.</span>
+          </article>
+
+          <article class="service-card" data-reveal="up" style="--delay: 0.15s;">
+            <div class="service-head"><span class="service-number">04</span><span class="service-tag">Casos</span></div>
+            <h4>Resolución de casos</h4>
+            <p>Análisis de problemas complejos, organización de variables y propuesta de soluciones accionables.</p>
+            <span class="service-result">Resultado: decisiones estructuradas y rápidas.</span>
+          </article>
+
+          <article class="service-card" data-reveal="up" style="--delay: 0.20s;">
+            <div class="service-head"><span class="service-number">05</span><span class="service-tag">Datos</span></div>
+            <h4>Análisis y temas estadísticos</h4>
+            <p>Generación de insights, tendencias y lecturas ejecutivas basadas en datos históricos.</p>
+            <span class="service-result">Resultado: patrones claros para actuar.</span>
+          </article>
+
+          <article class="service-card" data-reveal="up" style="--delay: 0.25s;">
+            <div class="service-head"><span class="service-number">06</span><span class="service-tag">Multimedia</span></div>
+            <h4>Edición y creación de video y foto</h4>
+            <p>Creación y mejora de contenido multimedia con herramientas de IA para resultados rápidos y profesionales.</p>
+            <span class="service-result">Resultado: contenido visual más pulido.</span>
+          </article>
+
+          <article class="service-card" data-reveal="up" style="--delay: 0.30s;">
+            <div class="service-head"><span class="service-number">07</span><span class="service-tag">Correo</span></div>
+            <h4>Automatizar correos</h4>
+            <p>Campañas personalizadas, respuestas automáticas y flujos de comunicación que reducen tareas repetitivas.</p>
+            <span class="service-result">Resultado: comunicación constante y ordenada.</span>
+          </article>
+
+          <article class="service-card" data-reveal="up" style="--delay: 0.35s;">
+            <div class="service-head"><span class="service-number">08</span><span class="service-tag">Procesos</span></div>
+            <h4>Agilizar problemas</h4>
+            <p>Diseño de flujos de trabajo veloces, detección de cuellos de botella y mejora de la eficiencia general.</p>
+            <span class="service-result">Resultado: menos esperas y más fluidez.</span>
+          </article>
+
+          <article class="service-card" data-reveal="up" style="--delay: 0.40s;">
+            <div class="service-head"><span class="service-number">09</span><span class="service-tag">BI</span></div>
+            <h4>Reportes Excel y Power BI</h4>
+            <p>Informes dinámicos y dashboards clave para visualizar datos con impacto y tomar mejores decisiones.</p>
+            <span class="service-result">Resultado: indicadores claros en tiempo útil.</span>
+          </article>
+        </div>
+
+        <div class="services-cta" data-reveal="up">
+          <div>
+            <h4>Convierte una tarea repetitiva en un sistema útil.</h4>
+            <p>Elige un servicio, define el objetivo y preparo una solución orientada a resultados.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/51946471496?text=Hola%20Cristian,%20quiero%20consultar%20sobre%20un%20servicio%20inteligente%20para%20mi%20proceso." target="_blank" rel="noopener">Consultar servicio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell alt" id="contacto">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="stage-heading">
+            <a class="section-stage-marker" href="#contacto" data-stage="7" data-stage-target="contacto" aria-label="Ir a Contacto"><span>7</span></a>
+            <div class="stage-heading-copy">
+              <span class="section-kicker" data-reveal="up">Contacto</span>
+              <h2 class="section-title" data-reveal="up" style="--delay: 0.04s;">Disponible para oportunidades en producción, calidad, mejora continua y transformación digital industrial.</h2>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-stack">
+            <a class="contact-card" href="https://wa.me/51946471496?text=Hola%20Cristian,%20vi%20tu%20portafolio%20web%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener" data-reveal="left">
+              <span class="contact-icon">WhatsApp</span>
+              <h3>+51 946 471 496</h3>
+              <p>Abre una conversación directa con mensaje inicial.</p>
+            </a>
+
+            <a class="contact-card" href="mailto:rcristian.aguilar@gmail.com?subject=Contacto%20desde%20portafolio%20web" data-reveal="left" style="--delay: 0.08s;">
+              <span class="contact-icon">Correo</span>
+              <h3>rcristian.aguilar@gmail.com</h3>
+              <p>Envía un correo con asunto listo para contacto profesional.</p>
+            </a>
+
+            <a class="contact-card" href="https://www.linkedin.com/search/results/all/?keywords=Cristian%20Aguilar%20Quispe" target="_blank" rel="noopener" data-reveal="left" style="--delay: 0.16s;">
+              <span class="contact-icon">LinkedIn</span>
+              <h3>Cristian Aguilar Quispe</h3>
+              <p>Abre una búsqueda directa en LinkedIn hasta colocar el perfil definitivo.</p>
+            </a>
+          </div>
+
+          <form class="contact-form tech-panel" id="contactForm" data-reveal="right">
+            <h3>Mensaje rápido</h3>
+            <p>Comparte el contexto y preparo el correo con tu información lista para enviar.</p>
+
+            <div class="form-grid">
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Tu nombre" required />
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="Tu correo" required />
+              <textarea id="message" name="message" placeholder="Escribe el mensaje" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Preparar correo</button>
+              <button class="btn btn-secondary" type="button" id="copyEmail">Copiar correo</button>
+            </div>
+
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Cristian Ronaldo Aguilar Quispe | Ingeniería Industrial, Producción y Tecnología.
+  </footer>
+
+  <script>
+    const companyDashboards = {
+      anypsa: {
+        name: "Anypsa",
+        business: "Producción de pintura en galones",
+        areas: {
+          produccion: {
+            title: "Anypsa | Producción de pintura en galones",
+            summary: "Control de mezcla, envasado, cumplimiento del plan y rendimiento de galones terminados por turno.",
+            action: "Prioridad: controlar tiempos de mezcla, disponibilidad de envases, cambio de color y balance de la línea de envasado.",
+            top: [["18,420", "galones producidos"], ["94%", "cumplimiento del plan"], ["-8%", "merma de pintura"]],
+            kpis: [
+              { icon: "GL", label: "Galones terminados", value: "18,420", unit: "gal", target: "Meta 20K", progress: 92, color: "#39d98a" },
+              { icon: "LT", label: "Litros reprocesados", value: "-8", unit: "%", target: "Objetivo 10%", progress: 80, color: "#f7c948" },
+              { icon: "EV", label: "Eficiencia de envasado", value: "89", unit: "%", target: "Meta 95%", progress: 89, color: "#5cc8ff" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Galones", color: "#39d98a", values: [72, 78, 81, 86, 92, 89] },
+                { name: "Envasado", color: "#5cc8ff", values: [68, 75, 79, 82, 87, 89] },
+                { name: "Merma", color: "#f7c948", values: [36, 32, 30, 27, 25, 22] }
+              ]
+            },
+            category: [["Latex", 42, "#39d98a"], ["Esmalte", 24, "#5cc8ff"], ["Base", 20, "#f7c948"], ["Otros", 14, "#ff7369"]],
+            priority: [["Mezcla", 36, "#39d98a"], ["Envasado", 34, "#5cc8ff"], ["Almacén", 18, "#f7c948"], ["Calidad", 12, "#ff7369"]]
+          },
+          calidad: {
+            title: "Anypsa | Calidad de pintura",
+            summary: "Seguimiento de viscosidad, tono, lote liberado, producto no conforme y reprocesos.",
+            action: "Prioridad: estandarizar pruebas de viscosidad, control de tono y liberación por lote antes del envasado.",
+            top: [["97%", "lotes liberados"], ["-11%", "reprocesos"], ["98%", "trazabilidad"]],
+            kpis: [
+              { icon: "VS", label: "Viscosidad conforme", value: "97", unit: "%", target: "Meta 98%", progress: 97, color: "#39d98a" },
+              { icon: "TN", label: "Coincidencia de tono", value: "95", unit: "%", target: "Meta 97%", progress: 95, color: "#5cc8ff" },
+              { icon: "PN", label: "Producto no conforme", value: "-11", unit: "%", target: "Objetivo 12%", progress: 92, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Lotes OK", color: "#39d98a", values: [90, 92, 93, 95, 96, 97] },
+                { name: "Trazabilidad", color: "#5cc8ff", values: [84, 88, 91, 94, 96, 98] },
+                { name: "Reproceso", color: "#f7c948", values: [34, 31, 28, 26, 23, 20] }
+              ]
+            },
+            category: [["Viscosidad", 34, "#39d98a"], ["Color", 28, "#5cc8ff"], ["Sedimentos", 20, "#f7c948"], ["Envase", 18, "#ff7369"]],
+            priority: [["Crítico", 26, "#ff7369"], ["Correctivo", 44, "#f7c948"], ["Preventivo", 30, "#39d98a"]]
+          },
+          mantenimiento: {
+            title: "Anypsa | Mantenimiento de planta",
+            summary: "Disponibilidad de mezcladoras, molinos, compresores y línea de envasado.",
+            action: "Prioridad: prevenir paradas en mezcladoras, revisar sellos de bombas y controlar repuestos de llenadoras.",
+            top: [["91%", "disponibilidad"], ["86%", "preventivos"], ["-18%", "paradas"]],
+            kpis: [
+              { icon: "MX", label: "Mezcladoras disponibles", value: "91", unit: "%", target: "Meta 95%", progress: 91, color: "#39d98a" },
+              { icon: "PV", label: "Preventivos cumplidos", value: "86", unit: "%", target: "Meta 92%", progress: 86, color: "#5cc8ff" },
+              { icon: "PR", label: "Paradas no planificadas", value: "-18", unit: "%", target: "Objetivo 20%", progress: 90, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Disponibilidad", color: "#39d98a", values: [82, 84, 87, 88, 90, 91] },
+                { name: "Preventivo", color: "#5cc8ff", values: [70, 74, 78, 81, 84, 86] },
+                { name: "Paradas", color: "#f7c948", values: [42, 38, 35, 31, 28, 24] }
+              ]
+            },
+            category: [["Mezcladoras", 35, "#39d98a"], ["Llenadoras", 28, "#5cc8ff"], ["Bombas", 22, "#f7c948"], ["Compresor", 15, "#ff7369"]],
+            priority: [["Alta", 38, "#ff7369"], ["Media", 42, "#f7c948"], ["Baja", 20, "#39d98a"]]
+          },
+          digital: {
+            title: "Anypsa | Dashboard de planta",
+            summary: "Digitalización de reportes de producción, calidad por lote y seguimiento de mermas.",
+            action: "Prioridad: conectar producción diaria, consumos de materia prima y liberación de calidad en un tablero único.",
+            top: [["-35%", "tiempo reporte"], ["8", "KPI clave"], ["+28%", "visibilidad"]],
+            kpis: [
+              { icon: "BI", label: "Reportes automatizados", value: "-35", unit: "%", target: "Objetivo 40%", progress: 88, color: "#39d98a" },
+              { icon: "MP", label: "Materia prima trazada", value: "93", unit: "%", target: "Meta 96%", progress: 93, color: "#5cc8ff" },
+              { icon: "IA", label: "Alertas de merma", value: "12", unit: "reglas", target: "Tablero activo", progress: 84, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Automatización", color: "#39d98a", values: [50, 58, 64, 72, 80, 88] },
+                { name: "Datos limpios", color: "#5cc8ff", values: [60, 66, 72, 78, 84, 90] },
+                { name: "Manual", color: "#f7c948", values: [72, 64, 55, 48, 39, 32] }
+              ]
+            },
+            category: [["Producción", 38, "#39d98a"], ["Calidad", 26, "#5cc8ff"], ["Almacén", 22, "#f7c948"], ["Merma", 14, "#ff7369"]],
+            priority: [["Automatizar", 42, "#39d98a"], ["Medir", 34, "#5cc8ff"], ["Estandarizar", 24, "#f7c948"]]
+          }
+        }
+      },
+      custom: {
+        name: "Custom",
+        business: "Producción de sellos hidráulicos",
+        areas: {
+          produccion: {
+            title: "Custom | Producción de sellos hidráulicos",
+            summary: "Control de órdenes de fabricación, mecanizado, corte, acabado y despacho de sellos hidráulicos.",
+            action: "Prioridad: reducir esperas entre mecanizado y acabado, controlar medidas críticas y programar por urgencia de OT.",
+            top: [["7,860", "sellos producidos"], ["90%", "cumplimiento OT"], ["-9%", "scrap"]],
+            kpis: [
+              { icon: "OT", label: "Órdenes completadas", value: "90", unit: "%", target: "Meta 95%", progress: 90, color: "#39d98a" },
+              { icon: "SH", label: "Sellos terminados", value: "7,860", unit: "und.", target: "Meta 8.5K", progress: 92, color: "#5cc8ff" },
+              { icon: "SC", label: "Scrap de material", value: "-9", unit: "%", target: "Objetivo 12%", progress: 75, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Sellos", color: "#39d98a", values: [70, 75, 78, 82, 88, 90] },
+                { name: "OT", color: "#5cc8ff", values: [66, 70, 76, 80, 86, 90] },
+                { name: "Scrap", color: "#f7c948", values: [38, 35, 33, 29, 27, 24] }
+              ]
+            },
+            category: [["PU", 36, "#39d98a"], ["NBR", 26, "#5cc8ff"], ["PTFE", 22, "#f7c948"], ["Viton", 16, "#ff7369"]],
+            priority: [["Mecanizado", 40, "#39d98a"], ["Acabado", 28, "#5cc8ff"], ["Inspección", 20, "#f7c948"], ["Despacho", 12, "#ff7369"]]
+          },
+          calidad: {
+            title: "Custom | Calidad dimensional",
+            summary: "Control de tolerancias, dureza, acabado superficial y conformidad por orden de trabajo.",
+            action: "Prioridad: verificar medidas críticas, registrar rechazo por causa y bloquear piezas fuera de tolerancia.",
+            top: [["96%", "conformidad"], ["-13%", "rechazos"], ["98%", "trazabilidad OT"]],
+            kpis: [
+              { icon: "TD", label: "Tolerancia dimensional", value: "96", unit: "%", target: "Meta 98%", progress: 96, color: "#39d98a" },
+              { icon: "DR", label: "Dureza registrada", value: "94", unit: "%", target: "Meta 96%", progress: 94, color: "#5cc8ff" },
+              { icon: "RJ", label: "Rechazo por acabado", value: "-13", unit: "%", target: "Objetivo 15%", progress: 87, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Conformidad", color: "#39d98a", values: [90, 91, 92, 94, 95, 96] },
+                { name: "Trazabilidad", color: "#5cc8ff", values: [86, 89, 91, 94, 96, 98] },
+                { name: "Rechazo", color: "#f7c948", values: [36, 34, 31, 28, 25, 22] }
+              ]
+            },
+            category: [["Medida", 38, "#39d98a"], ["Dureza", 24, "#5cc8ff"], ["Acabado", 24, "#f7c948"], ["Material", 14, "#ff7369"]],
+            priority: [["Crítico", 30, "#ff7369"], ["Correctivo", 42, "#f7c948"], ["Preventivo", 28, "#39d98a"]]
+          },
+          mantenimiento: {
+            title: "Custom | Mantenimiento de equipos",
+            summary: "Disponibilidad de tornos, CNC, herramientas de corte y equipos de medición.",
+            action: "Prioridad: controlar desgaste de herramientas, calibrar instrumentos y prevenir paradas de torno CNC.",
+            top: [["93%", "disponibilidad"], ["88%", "preventivos"], ["-16%", "fallas"]],
+            kpis: [
+              { icon: "CN", label: "Disponibilidad CNC", value: "93", unit: "%", target: "Meta 96%", progress: 93, color: "#39d98a" },
+              { icon: "HT", label: "Herramientas controladas", value: "88", unit: "%", target: "Meta 92%", progress: 88, color: "#5cc8ff" },
+              { icon: "CL", label: "Calibraciones al día", value: "95", unit: "%", target: "Meta 98%", progress: 95, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Disponibilidad", color: "#39d98a", values: [86, 88, 89, 90, 92, 93] },
+                { name: "Preventivo", color: "#5cc8ff", values: [72, 76, 80, 83, 86, 88] },
+                { name: "Fallas", color: "#f7c948", values: [39, 36, 34, 31, 27, 24] }
+              ]
+            },
+            category: [["CNC", 38, "#39d98a"], ["Torno", 28, "#5cc8ff"], ["Corte", 20, "#f7c948"], ["Medición", 14, "#ff7369"]],
+            priority: [["Alta", 32, "#ff7369"], ["Media", 44, "#f7c948"], ["Baja", 24, "#39d98a"]]
+          },
+          digital: {
+            title: "Custom | Trazabilidad digital de OT",
+            summary: "Seguimiento de órdenes, tiempos por proceso, scrap, inspección y despacho.",
+            action: "Prioridad: digitalizar OT, registrar tiempos reales por estación y visualizar cuellos de botella.",
+            top: [["-32%", "tiempo reporte"], ["+26%", "visibilidad OT"], ["10", "KPI operativos"]],
+            kpis: [
+              { icon: "OT", label: "OT digitalizadas", value: "91", unit: "%", target: "Meta 95%", progress: 91, color: "#39d98a" },
+              { icon: "TR", label: "Tiempo trazado", value: "86", unit: "%", target: "Meta 90%", progress: 86, color: "#5cc8ff" },
+              { icon: "BI", label: "Reportes manuales", value: "-32", unit: "%", target: "Objetivo 40%", progress: 80, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Digital", color: "#39d98a", values: [46, 54, 62, 71, 82, 91] },
+                { name: "Trazabilidad", color: "#5cc8ff", values: [55, 62, 68, 74, 80, 86] },
+                { name: "Manual", color: "#f7c948", values: [74, 68, 58, 50, 42, 35] }
+              ]
+            },
+            category: [["OT", 40, "#39d98a"], ["Producción", 26, "#5cc8ff"], ["Calidad", 22, "#f7c948"], ["Despacho", 12, "#ff7369"]],
+            priority: [["Automatizar", 44, "#39d98a"], ["Medir", 34, "#5cc8ff"], ["Estandarizar", 22, "#f7c948"]]
+          }
+        }
+      }
+    };
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const introScreen = document.querySelector("#introScreen");
+    const heroMedia = document.querySelector("#heroMedia");
+    const heroVideo = document.querySelector("#heroVideo");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#navLinks");
+    const companyFilter = document.querySelector("#companyFilter");
+    const areaFilter = document.querySelector("#areaFilter");
+    const periodFilter = document.querySelector("#periodFilter");
+    const dashboardSection = document.querySelector("#dashboard");
+    const companyNameChip = document.querySelector("#companyNameChip");
+    const companyBusinessChip = document.querySelector("#companyBusinessChip");
+    const periodChip = document.querySelector("#periodChip");
+    const topbar = document.querySelector(".topbar");
+    const mainContent = document.querySelector("#contenido");
+    const stageLayer = document.querySelector("#stageTransitionLayer");
+    const stageSvg = document.querySelector("#stageTransitionSvg");
+    const stageActivePath = document.querySelector("#stageActivePath");
+    const stageTrailPath = document.querySelector("#stageTrailPath");
+    const stageTraveler = document.querySelector("#stageTraveler");
+    const stageParticles = document.querySelector("#stageParticles");
+    const ids = {
+      title: document.querySelector("#dashboardTitle"),
+      summary: document.querySelector("#dashboardSummary"),
+      action: document.querySelector("#dashboardAction"),
+      topValues: [document.querySelector("#totalImpact"), document.querySelector("#savedImpact"), document.querySelector("#netImpact")],
+      topLabels: [document.querySelector("#totalImpactLabel"), document.querySelector("#savedImpactLabel"), document.querySelector("#netImpactLabel")],
+      kpiStrip: document.querySelector("#kpiStrip"),
+      trendChart: document.querySelector("#trendChart"),
+      trendLegend: document.querySelector("#trendLegend"),
+      categoryDonut: document.querySelector("#categoryDonut"),
+      categoryLegend: document.querySelector("#categoryLegend"),
+      priorityDonut: document.querySelector("#priorityDonut"),
+      priorityLegend: document.querySelector("#priorityLegend")
+    };
+    const stageDefinitions = [
+      { id: "inicio", label: "Inicio", step: "01" },
+      { id: "sobre-mi", label: "Sobre mi", step: "02" },
+      { id: "dashboard", label: "Dashboard", step: "03" },
+      { id: "dominio", label: "Areas", step: "04" },
+      { id: "proyectos", label: "Proyectos", step: "05" },
+      { id: "servicios", label: "Servicios", step: "06" },
+      { id: "contacto", label: "Contacto", step: "07" }
+    ];
+    const stageNodes = stageDefinitions
+      .map((stage) => ({
+        ...stage,
+        section: document.querySelector(`#${stage.id}`),
+        marker: document.querySelector(`[data-stage-target="${stage.id}"]`)
+      }))
+      .filter((stage) => stage.section && stage.marker);
+
+        let dashboardVisible = false;
+    let dashboardNeedsAnimation = true;
+    let introStarted = false;
+    let stageMetrics = [];
+    let stageLayerHeight = 0;
+    let stagePathLength = 0;
+    let stageLayoutFrame = 0;
+    let stageUpdateFrame = 0;
+    let stageActiveIndex = -1;
+    let stageCurrentSegmentIndex = -1;
+    let stageLastProgressReference = 0;
+    let stagePulseTimer = 0;
+    let stageTravelerFrame = 0;
+    let stageTravelerLastTimestamp = 0;
+    const stageTravelerState = {
+      progressCurrent: 0,
+      progressTarget: 0,
+      visibleCurrent: 0,
+      visibleTarget: 0,
+      opacityCurrent: 0,
+      opacityTarget: 0,
+      scaleCurrent: 0.72,
+      scaleTarget: 0.72
+    };
+
+    function toggleMenu() {
+      const isOpen = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    // Intro inicial con fade
+    function startIntroSequence() {
+      if (introStarted || !introScreen) return;
+      introStarted = true;
+      window.scrollTo(0, 0);
+
+      const introHold = reduceMotion ? 120 : 1000;
+      const introFade = reduceMotion ? 0 : 520;
+
+      window.setTimeout(() => {
+        document.body.classList.add("intro-fade");
+
+        window.setTimeout(() => {
+          document.body.classList.remove("intro-active", "intro-fade");
+          introScreen.remove();
+        }, introFade);
+      }, introHold);
+    }
+
+    function setupHeroMedia() {
+      if (!heroMedia || !heroVideo) return;
+
+      const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const saveData = Boolean(connection && connection.saveData);
+      const slowConnection = Boolean(connection && ["slow-2g", "2g"].includes(connection.effectiveType || ""));
+      const lowMemory = Number(navigator.deviceMemory || 0) > 0 && navigator.deviceMemory <= 2;
+      const lowCpu = Number(navigator.hardwareConcurrency || 0) > 0 && navigator.hardwareConcurrency <= 4;
+      const shouldUsePosterOnly = reduceMotion || saveData || slowConnection || lowMemory || lowCpu;
+
+      const markVideoReady = () => {
+        heroMedia.classList.add("is-ready");
+      };
+
+      const usePosterOnly = () => {
+        heroMedia.classList.add("hero-static", "is-ready");
+        heroVideo.pause();
+      };
+
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+
+      if (shouldUsePosterOnly) {
+        usePosterOnly();
+        return;
+      }
+
+      heroVideo.addEventListener("loadeddata", markVideoReady, { once: true });
+      heroVideo.addEventListener("canplay", markVideoReady, { once: true });
+      heroVideo.addEventListener("error", usePosterOnly, { once: true });
+
+      const playPromise = heroVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          usePosterOnly();
+        });
+      }
+
+      window.setTimeout(markVideoReady, 1800);
+    }
+
+    function periodFactor(period) {
+      if (period === "2025") return 0.92;
+      if (period === "trimestre") return 0.82;
+      return 1;
+    }
+
+    function formatDonutSegments(items) {
+      let start = 0;
+      return items.map((item) => {
+        const end = start + item[1];
+        const segment = `${item[2]} ${start}% ${end}%`;
+        start = end;
+        return segment;
+      }).join(", ");
+    }
+
+    function renderLegend(container, items) {
+      container.innerHTML = items.map((item) => {
+        const value = item[1] === "" ? "" : ` ${item[1]}%`;
+        return `<span><i style="--dot:${item[2]}"></i>${item[0]}${value}</span>`;
+      }).join("");
+    }
+
+    function parseMetricString(value) {
+      const text = String(value).trim();
+      const match = text.match(/^(.*?)([+-]?\d[\d,.]*)(.*)$/);
+      if (!match) return null;
+      const rawNumber = match[2];
+      return {
+        prefix: match[1],
+        number: Number(rawNumber.replace(/,/g, "")),
+        suffix: match[3],
+        decimals: (rawNumber.split(".")[1] || "").length,
+        useGrouping: rawNumber.includes(","),
+        forceSign: rawNumber.startsWith("+")
+      };
+    }
+
+    function formatMetricValue(parsed, current) {
+      const absoluteValue = Math.abs(current);
+      const formattedCore = parsed.useGrouping
+        ? absoluteValue.toLocaleString("en-US", {
+            minimumFractionDigits: parsed.decimals,
+            maximumFractionDigits: parsed.decimals
+          })
+        : absoluteValue.toFixed(parsed.decimals).replace(/\.0+$/, "");
+      const sign = current < 0 ? "-" : parsed.forceSign ? "+" : "";
+      return `${parsed.prefix}${sign}${formattedCore}${parsed.suffix}`;
+    }
+
+    function animateMetric(node, finalValue, duration = 950) {
+      const parsed = parseMetricString(finalValue);
+      if (!parsed || reduceMotion) {
+        node.textContent = finalValue;
+        return;
+      }
+
+      const start = performance.now();
+      const target = parsed.number;
+
+      function frame(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        node.textContent = formatMetricValue(parsed, current);
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          node.textContent = finalValue;
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function updateTopMetrics(items) {
+      items.forEach((item, index) => {
+        ids.topValues[index].dataset.metric = item[0];
+        ids.topValues[index].textContent = item[0];
+        ids.topLabels[index].textContent = item[1];
+      });
+    }
+
+    function renderDashboard(area) {
+      const company = companyDashboards[companyFilter.value] || companyDashboards.anypsa;
+      const data = company.areas[area] || company.areas.produccion;
+      const factor = periodFactor(periodFilter.value);
+
+      companyNameChip.textContent = company.name;
+      companyBusinessChip.textContent = company.business;
+      periodChip.textContent = periodFilter.options[periodFilter.selectedIndex].textContent;
+      ids.title.textContent = data.title;
+      ids.summary.textContent = data.summary;
+      ids.action.textContent = data.action;
+      updateTopMetrics(data.top);
+
+      ids.kpiStrip.innerHTML = data.kpis.map((kpi) => `
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>${kpi.label}</span>
+            <span class="kpi-icon">${kpi.icon}</span>
+          </div>
+          <div class="kpi-value">
+            <span class="kpi-number" data-value="${kpi.value}">${kpi.value}</span>
+            <span class="kpi-unit">${kpi.unit}</span>
+          </div>
+          <div class="target-row">
+            <span class="target-track"><span class="target-fill" data-progress="${kpi.progress}" style="--bar-color:${kpi.color};"></span></span>
+            <span>${kpi.target}</span>
+          </div>
+        </div>
+      `).join("");
+
+      ids.trendChart.innerHTML = data.trend.labels.map((label, index) => `
+        <div class="month-group">
+          <div class="month-bars">
+            ${data.trend.series.map((serie) => {
+              const value = Math.max(10, Math.round(serie.values[index] * factor));
+              return `<span class="month-bar" data-bar="${value}" style="--bar-color:${serie.color};" title="${serie.name}: ${value}%"></span>`;
+            }).join("")}
+          </div>
+          <span class="month-label">${label}</span>
+        </div>
+      `).join("");
+
+      renderLegend(ids.trendLegend, data.trend.series.map((serie) => [serie.name, "", serie.color]));
+      ids.categoryDonut.style.setProperty("--segments", formatDonutSegments(data.category));
+      ids.priorityDonut.style.setProperty("--segments", formatDonutSegments(data.priority));
+      renderLegend(ids.categoryLegend, data.category);
+      renderLegend(ids.priorityLegend, data.priority);
+
+      dashboardNeedsAnimation = true;
+      if (dashboardVisible || reduceMotion) {
+        animateDashboardVisuals();
+      }
+    }
+
+    function animateDashboardVisuals() {
+      dashboardNeedsAnimation = false;
+
+      ids.topValues.forEach((node) => {
+        animateMetric(node, node.dataset.metric || node.textContent, 980);
+      });
+
+      ids.kpiStrip.querySelectorAll(".kpi-number").forEach((node, index) => {
+        animateMetric(node, node.dataset.value || node.textContent, 980 + index * 60);
+      });
+
+      ids.kpiStrip.querySelectorAll(".target-fill").forEach((bar, index) => {
+        bar.style.width = "0%";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            bar.style.width = `${bar.dataset.progress}%`;
+            bar.style.transitionDelay = `${index * 70}ms`;
+          });
+        });
+      });
+
+      ids.trendChart.querySelectorAll(".month-bar").forEach((bar, index) => {
+        bar.style.height = "0%";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            bar.style.height = `${bar.dataset.bar}%`;
+            bar.style.transitionDelay = `${Math.min(index * 18, 220)}ms`;
+          });
+        });
+      });
+
+      [ids.categoryDonut, ids.priorityDonut].forEach((donut) => {
+        donut.classList.remove("is-ready");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            donut.classList.add("is-ready");
+          });
+        });
+      });
+    }
+
+    function updateParallax() {
+      if (reduceMotion) return;
+      const scrollY = window.scrollY;
+      document.querySelectorAll("[data-parallax]").forEach((element) => {
+        const speed = Number(element.dataset.parallax || 0);
+        element.style.setProperty("--parallax-offset", `${scrollY * speed}px`);
+      });
+    }
+
+    function setupRevealObserver() {
+      const elements = document.querySelectorAll("[data-reveal]");
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        elements.forEach((element) => element.classList.add("is-visible"));
+        return;
+      }
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+      elements.forEach((element) => revealObserver.observe(element));
+    }
+
+    function setupSectionSpy() {
+      const sectionLinks = new Map(
+        Array.from(document.querySelectorAll(".nav-links a")).map((link) => [link.getAttribute("href").slice(1), link])
+      );
+      const sections = document.querySelectorAll("main section[id]");
+
+      if (!("IntersectionObserver" in window)) return;
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const link = sectionLinks.get(entry.target.id);
+          if (!link) return;
+          if (entry.isIntersecting) {
+            sectionLinks.forEach((value) => value.classList.remove("active"));
+            link.classList.add("active");
+          }
+        });
+      }, { threshold: 0.45 });
+
+      sections.forEach((section) => sectionObserver.observe(section));
+    }
+
+    function clampValue(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+        function getTopbarOffset() {
+      return Math.round(topbar ? topbar.offsetHeight : 76);
+    }
+
+    function readStageMetrics() {
+      if (!mainContent || !stageLayer || !stageSvg || !stageNodes.length) return;
+
+      const mainRect = mainContent.getBoundingClientRect();
+      const pageLeft = mainRect.left + window.scrollX;
+      const pageTop = mainRect.top + window.scrollY;
+
+      stageMetrics = stageNodes.map((stage, index) => {
+        const markerRect = stage.marker.getBoundingClientRect();
+        const sectionRect = stage.section.getBoundingClientRect();
+        const sectionTop = sectionRect.top + window.scrollY;
+        const sectionHeight = Math.max(stage.section.offsetHeight, sectionRect.height);
+
+        return {
+          ...stage,
+          index,
+          x: markerRect.left + window.scrollX - pageLeft + markerRect.width / 2,
+          y: markerRect.top + window.scrollY - pageTop + markerRect.height / 2,
+          sectionTop,
+          sectionBottom: sectionTop + sectionHeight
+        };
+      });
+
+      stageLayerHeight = Math.max(
+        mainContent.scrollHeight,
+        Math.ceil((stageMetrics[stageMetrics.length - 1]?.y || 0) + 160)
+      );
+
+      stageLayer.style.height = `${stageLayerHeight}px`;
+      stageSvg.setAttribute(
+        "viewBox",
+        `0 0 ${Math.max(1, Math.ceil(mainContent.clientWidth))} ${Math.max(1, Math.ceil(stageLayerHeight))}`
+      );
+    }
+
+    function getStageReferences() {
+      const topbarOffset = getTopbarOffset();
+      return {
+        activeReference: window.scrollY + topbarOffset + Math.min(window.innerHeight * 0.24, 220),
+        progressReference: window.scrollY + topbarOffset + Math.min(window.innerHeight * 0.08, 72)
+      };
+    }
+
+    function getActiveStageIndex(reference) {
+      let activeIndex = 0;
+      stageMetrics.forEach((metric, index) => {
+        if (reference >= metric.sectionTop) {
+          activeIndex = index;
+        }
+      });
+      return clampValue(activeIndex, 0, Math.max(0, stageMetrics.length - 1));
+    }
+
+    function getStageSegmentState(progressReference, activeIndex) {
+      if (stageMetrics.length < 2 || activeIndex >= stageMetrics.length - 1) return null;
+
+      const start = stageMetrics[activeIndex];
+      const end = stageMetrics[activeIndex + 1];
+      const range = Math.max(1, end.sectionTop - start.sectionTop);
+
+      return {
+        index: activeIndex,
+        start,
+        end,
+        progress: clampValue((progressReference - start.sectionTop) / range, 0, 1)
+      };
+    }
+
+    function buildStagePath(startMetric, endMetric, segmentIndex) {
+      const width = Math.max(320, mainContent ? mainContent.clientWidth : window.innerWidth);
+      const sx = startMetric.x;
+      const sy = startMetric.y;
+      const ex = endMetric.x;
+      const ey = endMetric.y;
+      const dy = Math.max(140, ey - sy);
+      const isMobile = window.innerWidth <= 560;
+      const isTablet = window.innerWidth <= 1180;
+
+      if (segmentIndex === 0) {
+        const rightSwing = isMobile
+          ? Math.min(width * 0.22, 100)
+          : isTablet
+            ? Math.min(width * 0.28, 220)
+            : Math.min(width * 0.34, 420);
+        const midX = isMobile ? Math.min(width - 42, sx + rightSwing * 0.72) : Math.min(width - 96, sx + rightSwing);
+        const midY = sy + dy * (isMobile ? 0.56 : 0.60);
+        const c1x = sx + rightSwing * 0.78;
+        const c1y = sy + Math.min(dy * 0.12, isMobile ? 72 : 110);
+        const c2x = Math.min(width - 54, sx + rightSwing * 1.18);
+        const c2y = sy + dy * 0.28;
+        const c3x = Math.max(32, ex - (isMobile ? 22 : isTablet ? 64 : 116));
+        const c3y = sy + dy * 0.78;
+        const c4x = Math.max(42, ex - (isMobile ? 10 : 36));
+        const c4y = ey - Math.min(dy * 0.16, isMobile ? 86 : 128);
+        return `M ${sx.toFixed(2)} ${sy.toFixed(2)} C ${c1x.toFixed(2)} ${c1y.toFixed(2)} ${c2x.toFixed(2)} ${c2y.toFixed(2)} ${midX.toFixed(2)} ${midY.toFixed(2)} C ${c3x.toFixed(2)} ${c3y.toFixed(2)} ${c4x.toFixed(2)} ${c4y.toFixed(2)} ${ex.toFixed(2)} ${ey.toFixed(2)}`;
+      }
+
+      const sway = isMobile ? 16 : isTablet ? 28 : 54;
+      const gutterX = Math.max(18, Math.min(sx, ex) - sway);
+      const c1x = gutterX;
+      const c1y = sy + dy * 0.28;
+      const c2x = gutterX + (isMobile ? 8 : isTablet ? 16 : 26);
+      const c2y = ey - dy * 0.24;
+      return `M ${sx.toFixed(2)} ${sy.toFixed(2)} C ${c1x.toFixed(2)} ${c1y.toFixed(2)} ${c2x.toFixed(2)} ${c2y.toFixed(2)} ${ex.toFixed(2)} ${ey.toFixed(2)}`;
+    }
+
+    function samplePathSlice(pathElement, fromLength, toLength, steps = 14) {
+      const start = clampValue(fromLength, 0, stagePathLength);
+      const end = clampValue(toLength, start, stagePathLength);
+      if (end - start < 1) return "";
+
+      let pathData = "";
+      const stepCount = Math.max(6, steps);
+      for (let index = 0; index <= stepCount; index += 1) {
+        const length = start + ((end - start) * index) / stepCount;
+        const point = pathElement.getPointAtLength(length);
+        pathData += `${index === 0 ? "M" : "L"} ${point.x.toFixed(2)} ${point.y.toFixed(2)} `;
+      }
+
+      return pathData.trim();
+    }
+
+    function pulseStageMarker(marker) {
+      if (!marker) return;
+      window.clearTimeout(stagePulseTimer);
+      marker.classList.remove("is-pulsing");
+      requestAnimationFrame(() => {
+        marker.classList.add("is-pulsing");
+        stagePulseTimer = window.setTimeout(() => {
+          marker.classList.remove("is-pulsing");
+        }, 540);
+      });
+    }
+
+    function spawnStageParticles(metric, direction = 1) {
+      if (!stageParticles || reduceMotion || window.innerWidth <= 820 || !metric) return;
+
+      const count = window.innerWidth <= 1180 ? 8 : 12;
+      const baseAngle = direction > 0 ? -Math.PI * 0.5 : Math.PI * 0.5;
+      const fragment = document.createDocumentFragment();
+
+      for (let index = 0; index < count; index += 1) {
+        const particle = document.createElement("span");
+        const angle = baseAngle + ((Math.PI * 2 * index) / count) + ((Math.random() - 0.5) * 0.48);
+        const distanceBase = window.innerWidth <= 1180 ? 13 : 18;
+        const distance = distanceBase * (0.68 + (Math.random() * 0.56));
+        particle.className = "stage-particle";
+        particle.style.left = `${metric.x}px`;
+        particle.style.top = `${metric.y}px`;
+        particle.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+        particle.style.setProperty("--size", `${(2.6 + (Math.random() * 1.8)).toFixed(2)}px`);
+        particle.style.setProperty("--delay", `${Math.round(Math.random() * 48)}ms`);
+        particle.addEventListener("animationend", () => particle.remove(), { once: true });
+        fragment.appendChild(particle);
+      }
+
+      const ring = document.createElement("span");
+      ring.className = "stage-particle stage-particle-ring";
+      ring.style.left = `${metric.x}px`;
+      ring.style.top = `${metric.y}px`;
+      ring.addEventListener("animationend", () => ring.remove(), { once: true });
+      fragment.appendChild(ring);
+
+      stageParticles.appendChild(fragment);
+    }
+
+    function updateStageMarkerStates(activeIndex, direction) {
+      if (!stageNodes.length) return;
+
+      stageNodes.forEach((stage, index) => {
+        stage.marker.classList.toggle("is-active", index === activeIndex);
+        stage.marker.classList.toggle("is-completed", index < activeIndex);
+        if (index !== activeIndex) {
+          stage.marker.classList.remove("is-pulsing");
+        }
+      });
+
+      if (stageActiveIndex === -1) {
+        stageActiveIndex = activeIndex;
+        return;
+      }
+
+      if (activeIndex !== stageActiveIndex) {
+        const activeMetric = stageMetrics[activeIndex];
+        if (direction > 0 && activeIndex > stageActiveIndex) {
+          spawnStageParticles(activeMetric, direction);
+        }
+        pulseStageMarker(activeMetric ? activeMetric.marker : null);
+        stageActiveIndex = activeIndex;
+      }
+    }
+
+    function resetStageTransitionVisuals() {
+      if (stageTravelerFrame) {
+        cancelAnimationFrame(stageTravelerFrame);
+        stageTravelerFrame = 0;
+      }
+      stageTravelerLastTimestamp = 0;
+      stageTravelerState.progressCurrent = 0;
+      stageTravelerState.progressTarget = 0;
+      stageTravelerState.visibleCurrent = 0;
+      stageTravelerState.visibleTarget = 0;
+      stageTravelerState.opacityCurrent = 0;
+      stageTravelerState.opacityTarget = 0;
+      stageTravelerState.scaleCurrent = 0.72;
+      stageTravelerState.scaleTarget = 0.72;
+      if (stageActivePath) {
+        stageActivePath.setAttribute("d", "");
+        stageActivePath.style.opacity = "0";
+      }
+      if (stageTrailPath) {
+        stageTrailPath.setAttribute("d", "");
+        stageTrailPath.style.opacity = "0";
+      }
+      if (stageTraveler) {
+        stageTraveler.style.left = "0px";
+        stageTraveler.style.top = "0px";
+        stageTraveler.style.transform = "translate(-50%, -50%) scale(0.72)";
+        stageTraveler.style.opacity = "0";
+      }
+    }
+
+    function ensureStageTravelerAnimation() {
+      if (stageTravelerFrame || reduceMotion) return;
+      stageTravelerFrame = requestAnimationFrame(renderStageTravelerFrame);
+    }
+
+    function renderStageTravelerFrame(timestamp) {
+      stageTravelerFrame = 0;
+      if (!stageActivePath || !stageTrailPath || !stageTraveler || !stagePathLength) return;
+
+      const frameDelta = stageTravelerLastTimestamp
+        ? Math.min((timestamp - stageTravelerLastTimestamp) / 16.667, 2.4)
+        : 1;
+      stageTravelerLastTimestamp = timestamp;
+      const progressEase = 1 - Math.pow(1 - 0.14, frameDelta);
+      const visibleEase = 1 - Math.pow(1 - 0.18, frameDelta);
+      const opacityEase = 1 - Math.pow(1 - 0.22, frameDelta);
+      const scaleEase = 1 - Math.pow(1 - 0.18, frameDelta);
+
+      stageTravelerState.progressCurrent += (stageTravelerState.progressTarget - stageTravelerState.progressCurrent) * progressEase;
+      stageTravelerState.visibleCurrent += (stageTravelerState.visibleTarget - stageTravelerState.visibleCurrent) * visibleEase;
+      stageTravelerState.opacityCurrent += (stageTravelerState.opacityTarget - stageTravelerState.opacityCurrent) * opacityEase;
+      stageTravelerState.scaleCurrent += (stageTravelerState.scaleTarget - stageTravelerState.scaleCurrent) * scaleEase;
+
+      const renderProgress = clampValue(stageTravelerState.progressCurrent, 0, 1);
+      const renderVisible = clampValue(stageTravelerState.visibleCurrent, 0, 1);
+      const renderOpacity = clampValue(stageTravelerState.opacityCurrent, 0, 1);
+      const renderLength = stagePathLength * renderProgress;
+      const trailBase = Math.min(stagePathLength * 0.22, window.innerWidth <= 820 ? 46 : 86);
+      const trailLength = trailBase * (0.64 + (renderVisible * 0.38));
+
+      stageTrailPath.setAttribute(
+        "d",
+        samplePathSlice(stageActivePath, renderLength - trailLength, renderLength, window.innerWidth <= 820 ? 12 : 20)
+      );
+      stageActivePath.style.opacity = renderVisible > 0.002
+        ? `${Math.min(0.44, 0.08 + (renderVisible * 0.34))}`
+        : "0";
+      stageTrailPath.style.opacity = renderVisible > 0.01
+        ? `${Math.min(0.92, renderOpacity * 0.86)}`
+        : "0";
+
+      const point = stageActivePath.getPointAtLength(clampValue(renderLength, 0, stagePathLength));
+      const ahead = stageActivePath.getPointAtLength(clampValue(renderLength + 4, 0, stagePathLength));
+      const behind = stageActivePath.getPointAtLength(clampValue(renderLength - 4, 0, stagePathLength));
+      const tangentX = ahead.x - behind.x;
+      const tangentY = ahead.y - behind.y;
+      const tangentLength = Math.hypot(tangentX, tangentY) || 1;
+      const normalX = -tangentY / tangentLength;
+      const normalY = tangentX / tangentLength;
+      const wobbleAmplitude = (window.innerWidth <= 820 ? 0.55 : window.innerWidth <= 1180 ? 0.82 : 1.08) * Math.min(1, renderVisible * 1.24);
+      const wobble = Math.sin((timestamp * 0.0084) + (renderProgress * 14.6) + (stageCurrentSegmentIndex * 0.72)) * wobbleAmplitude;
+      const shimmer = Math.sin((timestamp * 0.012) + (renderProgress * 10.8) + (stageCurrentSegmentIndex * 0.35)) * 0.018 * renderVisible;
+      const renderScale = Math.max(0.5, stageTravelerState.scaleCurrent + shimmer);
+
+      stageTraveler.style.left = `${(point.x + (normalX * wobble)).toFixed(2)}px`;
+      stageTraveler.style.top = `${(point.y + (normalY * wobble)).toFixed(2)}px`;
+      stageTraveler.style.transform = `translate(-50%, -50%) scale(${renderScale.toFixed(3)})`;
+      stageTraveler.style.opacity = `${renderOpacity}`;
+
+      const shouldContinue = renderVisible > 0.003
+        || Math.abs(stageTravelerState.progressTarget - stageTravelerState.progressCurrent) > 0.0014
+        || Math.abs(stageTravelerState.visibleTarget - stageTravelerState.visibleCurrent) > 0.0014
+        || Math.abs(stageTravelerState.opacityTarget - stageTravelerState.opacityCurrent) > 0.01
+        || Math.abs(stageTravelerState.scaleTarget - stageTravelerState.scaleCurrent) > 0.004;
+
+      if (shouldContinue && !document.hidden) {
+        stageTravelerFrame = requestAnimationFrame(renderStageTravelerFrame);
+      } else {
+        stageTravelerLastTimestamp = 0;
+      }
+    }
+
+    function updateStageTransition() {
+      if (!stageNodes.length || !stageActivePath || !stageTrailPath || !stageTraveler) return;
+      if (!stageMetrics.length) {
+        readStageMetrics();
+      }
+      if (!stageMetrics.length) return;
+
+      const { activeReference, progressReference } = getStageReferences();
+      const direction = progressReference >= stageLastProgressReference ? 1 : -1;
+      stageLastProgressReference = progressReference;
+      const activeIndex = getActiveStageIndex(activeReference);
+      updateStageMarkerStates(activeIndex, direction);
+
+      const segmentState = reduceMotion ? null : getStageSegmentState(progressReference, activeIndex);
+      if (!segmentState) {
+        resetStageTransitionVisuals();
+        stageCurrentSegmentIndex = -1;
+        return;
+      }
+
+      const pathData = buildStagePath(segmentState.start, segmentState.end, segmentState.index);
+      stageActivePath.setAttribute("d", pathData);
+      stagePathLength = stageActivePath.getTotalLength();
+
+      const spawnDelay = window.innerWidth <= 820 ? 0.045 : 0.03;
+      const visibleProgress = clampValue((segmentState.progress - spawnDelay) / Math.max(0.001, 1 - spawnDelay), 0, 1);
+      const bornEase = 1 - Math.pow(1 - clampValue(visibleProgress / 0.12, 0, 1), 3);
+      const scale = 0.56 + (0.18 * bornEase);
+      const opacity = segmentState.progress >= 1 || visibleProgress <= 0
+        ? 0
+        : 0.28 + (0.62 * Math.max(0.06, bornEase));
+
+      if (stageCurrentSegmentIndex !== segmentState.index) {
+        stageTravelerState.progressCurrent = segmentState.progress;
+        stageTravelerState.visibleCurrent = visibleProgress;
+        stageTravelerState.opacityCurrent = opacity;
+        stageTravelerState.scaleCurrent = scale;
+      }
+
+      stageTravelerState.progressTarget = segmentState.progress;
+      stageTravelerState.visibleTarget = visibleProgress;
+      stageTravelerState.opacityTarget = opacity;
+      stageTravelerState.scaleTarget = scale;
+      stageCurrentSegmentIndex = segmentState.index;
+      ensureStageTravelerAnimation();
+    }
+
+    function scheduleStageLayout() {
+      if (stageLayoutFrame) return;
+      stageLayoutFrame = requestAnimationFrame(() => {
+        stageLayoutFrame = 0;
+        readStageMetrics();
+        updateStageTransition();
+      });
+    }
+
+    function scheduleStageUpdate() {
+      if (stageUpdateFrame) return;
+      stageUpdateFrame = requestAnimationFrame(() => {
+        stageUpdateFrame = 0;
+        updateStageTransition();
+      });
+    }
+
+    function scrollToStageSection(id) {
+      const target = document.querySelector(`#${id}`);
+      if (!target) return;
+
+      const offset = getTopbarOffset() + 16;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.history.replaceState(null, "", `#${id}`);
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+    }
+
+    function setupStageTransitions() {
+      if (!stageNodes.length || !mainContent || !stageLayer || !stageSvg) return;
+
+      stageNodes.forEach((stage) => {
+        stage.marker.addEventListener("click", (event) => {
+          event.preventDefault();
+          scrollToStageSection(stage.id);
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(() => {
+          scheduleStageUpdate();
+        }, {
+          threshold: [0, 0.2, 0.5, 0.8]
+        });
+
+        stageNodes.forEach((stage) => observer.observe(stage.section));
+      }
+
+      if ("ResizeObserver" in window) {
+        const resizeObserver = new ResizeObserver(() => {
+          scheduleStageLayout();
+        });
+        if (topbar) resizeObserver.observe(topbar);
+        resizeObserver.observe(mainContent);
+        stageNodes.forEach((stage) => {
+          resizeObserver.observe(stage.section);
+          resizeObserver.observe(stage.marker);
+        });
+      }
+
+      document.querySelectorAll("img").forEach((image) => {
+        if (!image.complete) {
+          image.addEventListener("load", scheduleStageLayout, { once: true });
+        }
+      });
+
+      if (heroVideo) {
+        heroVideo.addEventListener("loadeddata", scheduleStageLayout, { once: true });
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          scheduleStageLayout();
+          scheduleStageUpdate();
+        }
+      });
+
+      window.addEventListener("scroll", scheduleStageUpdate, { passive: true });
+      window.addEventListener("resize", scheduleStageLayout);
+      window.addEventListener("orientationchange", scheduleStageLayout);
+      window.addEventListener("load", scheduleStageLayout, { once: true });
+      scheduleStageLayout();
+    }
+
+    function setupDashboardObserver() {
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        dashboardVisible = true;
+        animateDashboardVisuals();
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          dashboardVisible = entry.isIntersecting;
+          if (entry.isIntersecting && dashboardNeedsAnimation) {
+            animateDashboardVisuals();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(dashboardSection);
+    }
+
+    menuToggle.addEventListener("click", toggleMenu);
+    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    companyFilter.addEventListener("change", () => renderDashboard(areaFilter.value));
+    areaFilter.addEventListener("change", () => renderDashboard(areaFilter.value));
+    periodFilter.addEventListener("change", () => renderDashboard(areaFilter.value));
+
+    document.querySelector("#resetDashboard").addEventListener("click", () => {
+      companyFilter.value = "anypsa";
+      areaFilter.value = "produccion";
+      periodFilter.value = "2026";
+      renderDashboard("produccion");
+    });
+
+    document.querySelectorAll("[data-area]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const area = button.getAttribute("data-area");
+        areaFilter.value = area;
+        renderDashboard(area);
+      });
+    });
+
+    document.querySelector("#copyEmail").addEventListener("click", async () => {
+      const email = "rcristian.aguilar@gmail.com";
+      const status = document.querySelector("#formStatus");
+      try {
+        await navigator.clipboard.writeText(email);
+        status.textContent = "Correo copiado al portapapeles.";
+      } catch (error) {
+        status.textContent = "Correo: " + email;
+      }
+    });
+
+    document.querySelector("#contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.querySelector("#name").value.trim();
+      const email = document.querySelector("#email").value.trim();
+      const message = document.querySelector("#message").value.trim();
+      const subject = encodeURIComponent("Contacto desde portafolio web");
+      const body = encodeURIComponent(`Hola Cristian,\n\n${message}\n\nNombre: ${name}\nCorreo: ${email}`);
+      window.location.href = `mailto:rcristian.aguilar@gmail.com?subject=${subject}&body=${body}`;
+      document.querySelector("#formStatus").textContent = "Abriendo tu cliente de correo.";
+    });
+
+    setupHeroMedia();
+    renderDashboard("produccion");
+    setupRevealObserver();
+    setupSectionSpy();
+    setupStageTransitions();
+    setupDashboardObserver();
+    updateParallax();
+    window.addEventListener("scroll", updateParallax, { passive: true });
+    window.addEventListener("resize", updateParallax);
+    window.addEventListener("load", startIntroSequence, { once: true });
+    window.setTimeout(startIntroSequence, 4200);
+  </script>
+</body>
+</html>
